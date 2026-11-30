@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>功能投票｜萬語通</title>
+  <link rel="canonical" href="https://wanyutong.tw/feature-vote.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/wanyutong-guide.css">
+  <link rel="stylesheet" href="/assets/proposal-preview.css" integrity="sha384-7fkZo9XDo14jevNDfTQWbxvfEgIBsSNGpS/N682WzIKw5ExtZvhyaR5voZxkABia" crossorigin="anonymous">
+  <script defer src="/assets/proposal.js" integrity="sha384-Ki757XW8oz/JMDLYYsrUCv0tCSrZq1ZIecsv9+6Dq2PA6TTFs2shP+EMTZ8Lm1N3" crossorigin="anonymous"></script>
+</head>
+<body class="proposal-page">
+  <a class="skip-link" href="#main-content">跳到主要內容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/index.html">
+        <img src="/assets/wanyutong-logo.jpg" alt="" width="40" height="40">
+        <span>萬語通 WanyuTong</span>
+      </a>
+      <a class="proposal-back" href="/announcements.html">回最新公告</a>
+    </div>
+  </header>
+  <main class="proposal-main" id="main-content">
+    <div class="proposal-heading">
+      <p class="proposal-tag" data-vote-meta hidden>功能提案｜尚未上線</p>
+      <h1 id="proposal-title" data-vote-title>目前沒有開放中的投票</h1>
+      <p class="proposal-deadline" data-vote-meta hidden>投票截止時間 <time data-vote-close></time>（台灣時間）</p>
+    </div>
+    <section data-proposal-vote hidden aria-labelledby="proposal-title">
+      <div class="proposal-grid">
+        <figure class="proposal-preview">
+          <img data-vote-image alt="">
+        </figure>
+        <div class="proposal-poll">
+          <p class="proposal-note" data-vote-status role="status"></p>
+          <button class="proposal-secondary" type="button" data-vote-retry hidden>重新讀取投票</button>
+          <form autocomplete="off" hidden>
+            <fieldset>
+              <legend></legend>
+              <div class="proposal-options" data-vote-options></div>
+            </fieldset>
+            <p class="proposal-note">免登入，同一瀏覽器限投一次。</p>
+            <button class="proposal-button" type="submit" disabled>送出投票</button>
+          </form>
+          <section class="proposal-result" data-vote-result hidden>
+            <h2 tabindex="-1">投票結果</h2>
+            <p>這個瀏覽器已完成投票。</p>
+            <ul></ul>
+            <p class="proposal-total" data-vote-total></p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

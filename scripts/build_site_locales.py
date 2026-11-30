@@ -35,7 +35,8 @@ LOCALES = {
     'id': ('id', 'Bahasa Indonesia', 'ID', 'Bahasa'),
 }
 LOCALE_FOLDERS = {'zh-Hans': 'zh-cn'}
-UNLOCALIZED = {'google3ba367f41a0000ba.html', 'blog-image-ocr-checklist.html'}
+# This campaign uses the approved Traditional Chinese copy.
+UNLOCALIZED = {'google3ba367f41a0000ba.html', 'blog-image-ocr-checklist.html', 'feature-vote.html'}
 HIDDEN_ELEMENTS = {'script', 'style', 'template', 'svg', 'math'}
 LANGUAGE_CONTROL_CLASSES = {'wyt-language', 'lang-toggle', 'language-switch', 'article-lang-switch'}
 TEXT_ATTRIBUTES = {'alt', 'aria-label', 'aria-description', 'placeholder', 'title', 'data-label'}

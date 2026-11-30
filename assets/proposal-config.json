@@ -1,0 +1,17 @@
+{
+  "proposal": {
+    "id": "bilingual-handoff-eggs-live-20261201",
+    "title": "雙語交辦貼",
+    "previewImage": "/assets/bilingual-handoff-preview.webp",
+    "previewAlt": "操作示意。家屬在 LINE 交辦買 10 顆雞蛋。看護用印尼文改成 6 顆，家屬看到 6 顆並可查看修改者。",
+    "question": "家屬和看護用不同語言交辦採買，中途又會改數量。你會想試用能看最新數量、也查得到誰改的「雙語交辦貼」嗎？",
+    "options": [
+      "有困擾，願意試用",
+      "有困擾，但目前做法夠用",
+      "沒有這個困擾"
+    ],
+    "closesAt": "2026-12-15T23:59:00+08:00",
+    "endpoint": "https://script.google.com/macros/s/AKfycby5cuWreg7TD1Owjzz0Z_zCFeBZdI83xUR6cM7VPn249HhDV1U01cc7L1Doe54rFDyb0A/exec"
+  },
+  "publishedStories": []
+}

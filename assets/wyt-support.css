@@ -1,0 +1,514 @@
+.wyt-help {
+  --help-ink: #edf5f7;
+  --help-muted: #a8becb;
+  --help-surface: #111a25;
+  --help-field: #101924;
+  --help-body: #0b121c;
+  --help-card: #151f2c;
+  --help-edge: #304351;
+  --help-teal: #88eac9;
+  --help-on-teal: #10231e;
+  --help-user: #173b39;
+  --help-user-edge: #32605a;
+  --help-amber: #ffd084;
+  --help-amber-edge: #695234;
+  --help-amber-surface: #231e19;
+  --help-offset: 20px;
+  --help-right: max(var(--help-offset), env(safe-area-inset-right, 0px));
+  --help-bottom: max(var(--help-offset), calc(8px + env(safe-area-inset-bottom, 0px)));
+  --help-trigger-size: 48px;
+  position: fixed;
+  z-index: 245;
+  right: var(--help-right);
+  bottom: var(--help-bottom);
+  color: var(--help-ink);
+  color-scheme: dark;
+  line-height: 1.5;
+}
+
+html.light .wyt-help {
+  --help-ink: #102634;
+  --help-muted: #425f6c;
+  --help-surface: #ffffff;
+  --help-field: #ffffff;
+  --help-body: #f1f7f6;
+  --help-card: #ffffff;
+  --help-edge: #afc9c7;
+  --help-teal: #106959;
+  --help-on-teal: #ffffff;
+  --help-user: #d9f4ea;
+  --help-user-edge: #86bdaf;
+  --help-amber: #734317;
+  --help-amber-edge: #d6ad79;
+  --help-amber-surface: #fff5e6;
+  color-scheme: light;
+}
+
+.wyt-help *,
+.wyt-help *::before,
+.wyt-help *::after {
+  box-sizing: border-box;
+}
+
+.wyt-help [hidden] {
+  display: none !important;
+}
+
+.wyt-help button,
+.wyt-help input {
+  font: inherit;
+}
+
+.wyt-help button {
+  cursor: pointer;
+}
+
+.wyt-help button:disabled {
+  cursor: default;
+}
+
+.wyt-help :focus-visible {
+  outline: 2px solid var(--help-teal);
+  outline-offset: 3px;
+}
+
+.wyt-help .wyt-help-trigger {
+  display: flex;
+  min-height: var(--help-trigger-size);
+  max-width: calc(100vw - 2 * var(--help-offset));
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+  padding: 7px 16px 7px 8px;
+  border: 1px solid #a5ffde;
+  border-radius: 999px;
+  background: #94efcd;
+  color: #102c28;
+  box-shadow: 0 8px 24px #050b14a0;
+  font-size: .875rem !important;
+  font-weight: 800;
+  line-height: 1.4 !important;
+  white-space: nowrap;
+}
+
+.wyt-help .wyt-help-trigger:hover {
+  background: #c0fbe5;
+}
+
+.wyt-help .wyt-help-trigger-mark {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: #153b35;
+  color: #b5f4df;
+  font-size: 1rem !important;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.wyt-help .wyt-help-panel {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: calc(100% + 12px);
+  display: grid;
+  width: min(425px, calc(100vw - var(--help-right) - var(--help-offset)));
+  max-width: none;
+  height: min(635px, calc(100vh - var(--help-bottom) - var(--help-trigger-size) - 32px));
+  height: min(635px, calc(100dvh - var(--help-bottom) - var(--help-trigger-size) - 32px));
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  /* The sitewide readability rules otherwise add section padding. */
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid var(--help-edge);
+  border-radius: 22px;
+  background: var(--help-surface);
+  box-shadow: 0 18px 65px #050d1aa1;
+  color: var(--help-ink);
+  animation: wyt-help-open .16s ease-out;
+}
+
+.wyt-help .wyt-help-panel.is-preview {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+
+@keyframes wyt-help-open {
+  from { opacity: .65; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wyt-help .wyt-help-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: 43px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 13px;
+  border-bottom: 1px solid #3a575c;
+  background: linear-gradient(110deg, #102537 6%, #183b3e 76%, #1a4045);
+  color: #f0faf8;
+}
+
+.wyt-help .wyt-help-head::before {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  width: 66px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8ceec9 70%, #ffca76 70%);
+  content: "";
+}
+
+.wyt-help .wyt-help-avatar {
+  width: 43px;
+  height: 43px;
+  border: 1px solid #8ceec99e;
+  border-radius: 50%;
+  background: #0d1724;
+  object-fit: cover;
+}
+
+.wyt-help .wyt-help-heading h2,
+.wyt-help .wyt-help-heading p {
+  margin: 0;
+  color: inherit;
+  line-height: 1.35 !important;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.wyt-help .wyt-help-heading h2 {
+  font: inherit;
+  font-size: 1rem !important;
+  font-weight: 800;
+  letter-spacing: .015em;
+}
+
+.wyt-help .wyt-help-heading p {
+  margin-top: 3px;
+  color: #bce1df;
+  font-size: .8rem !important;
+}
+
+.wyt-help .wyt-help-close {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #6b969a;
+  border-radius: 11px;
+  background: #102634;
+  color: #e4f8f4;
+  font-size: 1.5rem !important;
+  line-height: 1 !important;
+}
+
+.wyt-help .wyt-help-close:hover {
+  background: #285358;
+}
+
+.wyt-help .wyt-help-close:focus-visible,
+.wyt-help .wyt-help-trigger:focus-visible {
+  outline: 2px solid #d8fff3;
+  box-shadow: 0 0 0 5px #183b3e;
+}
+
+.wyt-help .wyt-help-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 13px 14px;
+  background: var(--help-body);
+  scrollbar-color: var(--help-edge) var(--help-body);
+  scrollbar-width: thin;
+}
+
+.wyt-help .wyt-help-intro > p {
+  margin: 0 0 10px;
+  color: var(--help-ink);
+  font-size: .875rem !important;
+  line-height: 1.55 !important;
+}
+
+.wyt-help .wyt-help-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wyt-help .wyt-help-topic {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--help-edge);
+  border-radius: 9px;
+  background: var(--help-card);
+  color: var(--help-ink);
+  font-size: .825rem !important;
+  line-height: 1.35 !important;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.wyt-help .wyt-help-topic:hover {
+  border-color: var(--help-teal);
+  color: var(--help-teal);
+}
+
+.wyt-help .wyt-help-more {
+  min-height: 44px;
+  padding: 4px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--help-teal);
+  font-size: .825rem !important;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.wyt-help .wyt-help-history {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wyt-help .wyt-help-entry {
+  display: flex;
+  min-width: 0;
+  justify-content: flex-start;
+}
+
+.wyt-help .wyt-help-entry.is-user {
+  justify-content: flex-end;
+}
+
+.wyt-help .wyt-help-bubble {
+  min-width: 0;
+  max-width: 96%;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--help-edge);
+  border-radius: 4px 13px 13px;
+  background: var(--help-card);
+  color: var(--help-ink);
+  font-size: .875rem !important;
+}
+
+.wyt-help .is-user .wyt-help-bubble {
+  max-width: 88%;
+  border-color: var(--help-user-edge);
+  border-radius: 13px 4px 13px 13px;
+  background: var(--help-user);
+}
+
+.wyt-help .wyt-help-bubble h3,
+.wyt-help .wyt-help-mail h3,
+.wyt-help .wyt-help-mail h4 {
+  margin: 0 0 4px;
+  color: var(--help-ink);
+  font-size: .875rem !important;
+  font-weight: 800;
+  line-height: 1.35 !important;
+}
+
+.wyt-help .wyt-help-bubble p,
+.wyt-help .wyt-help-mail p {
+  margin: 0;
+  font-size: .875rem !important;
+  line-height: 1.55 !important;
+}
+
+.wyt-help .wyt-help-bubble p + p,
+.wyt-help .wyt-help-mail p + p {
+  margin-top: 6px;
+}
+
+.wyt-help .wyt-help-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--help-teal);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.wyt-help .wyt-help-handoff {
+  border-inline-start: 3px solid var(--help-amber);
+  background: var(--help-amber-surface);
+}
+
+.wyt-help .wyt-help-bubble .wyt-help-case {
+  margin-bottom: 5px;
+  color: var(--help-amber);
+  font-size: .8rem !important;
+  font-weight: 800;
+}
+
+.wyt-help .wyt-help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.wyt-help .wyt-help-action {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border: 1px solid var(--help-teal);
+  border-radius: 8px;
+  background: var(--help-teal);
+  color: var(--help-on-teal);
+  font-size: .825rem !important;
+  font-weight: 750;
+  line-height: 1.35 !important;
+  text-align: center;
+  text-decoration: none;
+}
+
+.wyt-help .wyt-help-action.is-secondary {
+  border-color: var(--help-amber-edge);
+  background: transparent;
+  color: var(--help-amber);
+}
+
+.wyt-help .wyt-help-action:hover:not(:disabled) {
+  filter: brightness(1.08);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wyt-help .wyt-help-action:disabled {
+  border-color: var(--help-edge);
+  background: var(--help-card);
+  color: var(--help-muted);
+}
+
+.wyt-help .wyt-help-bubble > .wyt-help-action {
+  margin-top: 8px;
+}
+
+.wyt-help .wyt-help-mail {
+  margin-top: 10px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--help-amber-edge);
+  border-radius: 8px;
+  background: var(--help-surface);
+  color: var(--help-muted);
+  font-size: .8125rem;
+}
+
+.wyt-help .wyt-help-mail-fields {
+  margin: 6px 0;
+  color: var(--help-ink);
+}
+
+.wyt-help .wyt-help-mail-fields p {
+  font-size: .8rem !important;
+}
+
+.wyt-help .wyt-help-form {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+  align-items: stretch;
+  margin: 0;
+  padding: 9px 12px;
+  border-top: 1px solid var(--help-edge);
+  background: var(--help-surface);
+}
+
+.wyt-help .is-preview .wyt-help-form {
+  padding-bottom: 3px;
+}
+
+.wyt-help .wyt-help-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 1px solid var(--help-edge);
+  border-radius: 8px;
+  background: var(--help-field);
+  color: var(--help-ink);
+  font-size: max(16px, 1rem) !important;
+  line-height: 1.35 !important;
+}
+
+.wyt-help .wyt-help-form input::placeholder {
+  color: var(--help-muted);
+  opacity: 1;
+}
+
+.wyt-help .wyt-help-form button {
+  max-width: 110px;
+  min-height: 44px;
+  padding: 5px 11px;
+  border: 1px solid var(--help-teal);
+  border-radius: 8px;
+  background: var(--help-teal);
+  color: var(--help-on-teal);
+  font-size: .825rem !important;
+  font-weight: 800;
+  line-height: 1.3 !important;
+  overflow-wrap: anywhere;
+}
+
+.wyt-help .wyt-help-foot {
+  display: block;
+  margin: 0;
+  padding: 3px 12px 9px;
+  border: 0;
+  background: var(--help-surface);
+  color: var(--help-muted);
+  font-family: inherit;
+  font-size: .8rem !important;
+  line-height: 1.4 !important;
+  text-align: start;
+}
+
+@media (max-width: 600px) {
+  .wyt-help {
+    --help-offset: 12px;
+  }
+
+  .wyt-help .wyt-help-panel {
+    position: fixed;
+    right: var(--help-right);
+    bottom: calc(var(--help-bottom) + var(--help-trigger-size) + 8px);
+    left: max(var(--help-offset), env(safe-area-inset-left, 0px));
+    width: auto;
+    height: min(635px, calc(100vh - var(--help-bottom) - var(--help-trigger-size) - 32px));
+    height: min(635px, calc(100dvh - var(--help-bottom) - var(--help-trigger-size) - 32px - env(safe-area-inset-top, 0px)));
+    border-radius: 17px;
+  }
+
+  .wyt-help .wyt-help-body {
+    padding: 11px;
+  }
+
+  .wyt-help .wyt-help-head {
+    padding-inline: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wyt-help .wyt-help-panel {
+    animation: none;
+  }
+}

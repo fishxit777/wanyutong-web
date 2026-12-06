@@ -1,5 +1,6 @@
 // Dependency-free, local-only regression tests. No real requests or user data.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -207,8 +208,13 @@ test('all inline and standalone JavaScript parses without executing page code', 
       new vm.Script(match[2], { filename: name });
     }
   }
-  for (const name of readdirSync(new URL('assets/', root)).filter((name) => name.endsWith('.js'))) {
-    new vm.Script(readFileSync(new URL('assets/' + name, root), 'utf8'), { filename: name });
+  const assets = new URL('assets/', root);
+  for (const name of readdirSync(assets)) {
+    if (name.endsWith('.mjs')) {
+      execFileSync(process.execPath, ['--check', fileURLToPath(new URL(name, assets))]);
+    } else if (name.endsWith('.js')) {
+      new vm.Script(readFileSync(new URL(name, assets), 'utf8'), { filename: name });
+    }
   }
 });
 

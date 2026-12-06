@@ -219,8 +219,9 @@ function mount(getLocalPreview) {
         endpoint, { locale, question: text, previousTopic: prior }, turn.signal
       );
       if (turn.signal.aborted) return;
-      if (ai) showFaq(ai.id, faq, ai);
-      else if (endpoint && isUsageFollowup(text, locale, prior)) showFaq(4, faq, { focus: "usage_status" });
+      if (!selectedId && endpoint && isUsageFollowup(text, locale, prior)) {
+        showFaq(4, faq, { focus: "usage_status", lead: ai?.id === 4 ? ai.lead : "" });
+      } else if (ai) showFaq(ai.id, faq, ai);
       else if (result.kind === "faq") showFaq(result.id, faq);
       else showUnknown();
     } catch {

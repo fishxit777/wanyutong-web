@@ -1,6 +1,9 @@
 import { LOCALES, SUGGESTED_IDS, TOPIC_IDS } from "./wyt-support-content.mjs";
+import { SUPPORT_AI_URL } from "./wyt-support-ai-config.mjs";
+import { AI_COPY, getSupportAiEndpoint, isUsageFollowup, requestSupportAi } from "./wyt-support-ai.mjs";
 
 const SUPPORT_FORM_URL = "https://forms.gle/rKatiHrCmh5wpCov8";
+const CONTEXT_TTL = 5 * 60 * 1000;
 
 function normalize(value) {
   return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}@]+/gu, " ").trim();
@@ -66,10 +69,17 @@ function mount(getLocalPreview) {
   const content = LOCALES[locale];
   const copy = content.copy;
   const preview = getLocalPreview?.(locale, make);
+  const endpoint = preview?.localAi === true
+    ? new URL("/local-support-ai", location.origin).href
+    : getSupportAiEndpoint(SUPPORT_AI_URL);
+  const aiCopy = AI_COPY[locale];
   const faqUrl = new URL("faq.html", location.href);
   let faqPending;
   let showAll = false;
   let searchBusy = false;
+  let previousTopic = null;
+  let contextExpiresAt = 0;
+  let pendingTurn = null;
 
   const widget = make("aside", "wyt-help");
   widget.dataset.wytHelp = "";
@@ -110,7 +120,7 @@ function mount(getLocalPreview) {
   const submit = form.querySelector("button");
   trigger.lastElementChild.textContent = copy.launcher;
   panel.querySelector("h2").textContent = copy.title;
-  panel.querySelector(".wyt-help-heading p").textContent = copy.lead;
+  panel.querySelector(".wyt-help-heading p").textContent = endpoint ? aiCopy.lead : copy.lead;
   panel.querySelector(".wyt-help-avatar").src = new URL("wanyutong-logo.jpg", import.meta.url);
   close.setAttribute("aria-label", copy.close);
   intro.querySelector("p").textContent = copy.topics;
@@ -143,18 +153,24 @@ function mount(getLocalPreview) {
     return bubble;
   }
 
-  function showFaq(id, faq) {
+  function showFaq(id, faq, { lead, focus } = {}) {
     const answer = faq[id];
     const bubble = addBubble("", { title: answer.title });
-    for (const paragraph of answer.text.split("\n\n")) bubble.append(make("p", "", paragraph));
+    if (lead) bubble.append(make("p", "", lead));
+    const paragraphs = id === 4 && focus === "usage_status" ? [aiCopy.usage] : answer.text.split("\n\n");
+    for (const paragraph of paragraphs) bubble.append(make("p", "", paragraph));
     const source = make("a", "wyt-help-link", copy.source);
     source.href = `${faqUrl}#fq${id}`;
     source.target = "_blank";
     source.rel = "noopener";
     bubble.append(source);
+    previousTopic = id;
+    contextExpiresAt = Date.now() + CONTEXT_TTL;
   }
 
   function showContact(reason) {
+    previousTopic = null;
+    contextExpiresAt = 0;
     const bubble = addBubble(copy.handoffBody, { title: copy.handoffTitle });
     bubble.classList.add("wyt-help-handoff");
     const label = copy[reason];
@@ -165,7 +181,7 @@ function mount(getLocalPreview) {
     official.target = "_blank";
     official.rel = "noopener";
     actions.append(official);
-    preview?.appendSimulation(actions, bubble, body, label);
+    preview?.appendSimulation?.(actions, bubble, body, label);
     bubble.append(actions);
   }
 
@@ -184,6 +200,8 @@ function mount(getLocalPreview) {
     const text = question.trim();
     if (!text || searchBusy) return;
     searchBusy = true;
+    const turn = new AbortController();
+    pendingTurn = turn;
     submit.disabled = true;
     addBubble(text, { user: true, reveal: false });
     try {
@@ -193,11 +211,20 @@ function mount(getLocalPreview) {
         return;
       }
       const faq = await getFaq();
+      if (turn.signal.aborted) return;
       const titles = Object.fromEntries(TOPIC_IDS.map((id) => [id, faq[id].title]));
       const result = selectedId ? immediate : classifyQuestion(text, content, titles);
-      if (result.kind === "faq") showFaq(result.id, faq);
+      const prior = contextExpiresAt > Date.now() ? previousTopic : null;
+      const ai = selectedId ? null : await requestSupportAi(
+        endpoint, { locale, question: text, previousTopic: prior }, turn.signal
+      );
+      if (turn.signal.aborted) return;
+      if (ai) showFaq(ai.id, faq, ai);
+      else if (endpoint && isUsageFollowup(text, locale, prior)) showFaq(4, faq, { focus: "usage_status" });
+      else if (result.kind === "faq") showFaq(result.id, faq);
       else showUnknown();
     } catch {
+      if (turn.signal.aborted) return;
       const bubble = addBubble(copy.offline);
       const source = make("a", "wyt-help-link", copy.source);
       source.href = faqUrl;
@@ -205,6 +232,7 @@ function mount(getLocalPreview) {
       source.rel = "noopener";
       bubble.append(source);
     } finally {
+      pendingTurn = null;
       searchBusy = false;
       submit.disabled = false;
     }
@@ -237,6 +265,13 @@ function mount(getLocalPreview) {
       close.focus({ preventScroll: true });
       showTopics();
     } else {
+      if (endpoint) {
+        pendingTurn?.abort();
+        previousTopic = null;
+        contextExpiresAt = 0;
+        history.replaceChildren();
+        input.value = "";
+      }
       trigger.focus({ preventScroll: true });
     }
   }
@@ -260,6 +295,7 @@ function mount(getLocalPreview) {
     input.value = "";
     ask(question);
   });
+  if (endpoint && location.hash === "#support-assistant") setOpen(true);
 }
 
 if (typeof document !== "undefined") {

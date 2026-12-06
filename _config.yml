@@ -3,4 +3,5 @@ include:
 exclude:
   - docs
   - scripts
+  - workers
   - README.md

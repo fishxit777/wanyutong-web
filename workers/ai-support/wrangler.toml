@@ -1,0 +1,24 @@
+name = "wanyutong-support-ai"
+main = "index.mjs"
+compatibility_date = "2026-11-20"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[vars]
+WYT_AI_FREE_VERIFIED = "false"
+
+[ai]
+binding = "AI"
+
+[[ratelimits]]
+name = "VISITOR_LIMIT"
+namespace_id = "89262501"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "SERVICE_LIMIT"
+namespace_id = "89262502"
+simple = { limit = 24, period = 60 }

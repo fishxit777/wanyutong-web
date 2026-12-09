@@ -13,5 +13,17 @@
     "closesAt": "2026-12-15T23:59:00+08:00",
     "endpoint": "https://script.google.com/macros/s/AKfycby5cuWreg7TD1Owjzz0Z_zCFeBZdI83xUR6cM7VPn249HhDV1U01cc7L1Doe54rFDyb0A/exec"
   },
+  "additionalProposals": [
+    {
+      "id": "on-demand-group-translation-20261210",
+      "title": "需要時才翻",
+      "previewImage": "/assets/on-demand/how-it-works.png",
+      "previewAlt": "三步操作示意：選擇群組翻譯模式、平常聊天、送出指定的一句。",
+      "question": "如果群組平常聊天只偶爾需要翻譯，你會想開啟「需要時才翻」嗎？",
+      "options": ["有這個需求，願意試用", "有這個需求，目前做法已足夠", "我的群組不需要"],
+      "closesAt": null,
+      "endpoint": "https://script.google.com/macros/s/AKfycbzaQcIoC6oLYWISUiJQrRTLGrl-MrAD6qXbCXQ4WgJis2vp6SeSJr2SAnHt5pMvj_TpLQ/exec"
+    }
+  ],
   "publishedStories": []
 }

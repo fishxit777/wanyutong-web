@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'self' https://script.google.com https://*.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>需要時才翻｜萬語通功能投票</title>
+  <link rel="canonical" href="https://wanyutong.tw/vote-on-demand.html">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="assets/proposal-preview.css" integrity="sha384-7fkZo9XDo14jevNDfTQWbxvfEgIBsSNGpS/N682WzIKw5ExtZvhyaR5voZxkABia" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/on-demand/proposal-design.css">
+  <script defer src="assets/on-demand/translation-story.js"></script>
+  <script defer src="/assets/proposal.v2.js" integrity="sha384-A3L+fHd619fTNwdLJVCogancqXJJ/ZYzsFxG2LegACm9frNSgU0uCiRkUdRrr/Pa" crossorigin="anonymous"></script>
+  <script type="module" src="assets/on-demand/try-mode.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="mast"><div class="wrap bar">
+  <a class="brand" href="index.html"><img src="assets/wanyutong-logo.jpg" width="36" height="36" alt="">萬語通 <span>WanyuTong</span></a>
+  <nav aria-label="頁面導覽"><a href="announcements.html">最新公告</a><a class="current" href="#vote">功能投票</a></nav>
+</div></header>
+<main id="main">
+  <section class="hero"><div class="wrap">
+    <p class="eyebrow"><i aria-hidden="true"></i>功能提案｜尚未上線</p>
+    <h1 data-vote-title>需要時<span>才翻</span></h1>
+    <p class="deck">群裡照常聊。需要翻譯時，輸入或貼上想讓大家看懂的那一句。</p>
+  </div></section>
+  <div class="wrap">
+    <div class="spread">
+      <section aria-labelledby="story-title">
+        <div class="section-title"><h2 id="story-title">在群組裡怎麼用？</h2><a href="#try">試操作 <span aria-hidden="true">↓</span></a></div>
+        <translation-story step="3"></translation-story>
+        <p class="caption">點步驟看預計操作方式。這是群組純文字翻譯的提案，目前可在本頁試操作。<a href="assets/on-demand/how-it-works.png">看完整三步圖解</a></p>
+      </section>
+      <section id="vote" class="vote" data-proposal-vote data-proposal-key="on-demand-group-translation-20261210" aria-label="功能提案投票">
+        <h2>提案投票</h2>
+        <p class="proposal-note" data-vote-status role="status">正在讀取投票。</p>
+        <button type="button" class="proposal-secondary" data-vote-retry hidden>重新讀取投票</button>
+        <form autocomplete="off" hidden>
+          <fieldset><legend></legend><div class="proposal-options" data-vote-options></div></fieldset>
+          <button type="submit" class="proposal-button" disabled>送出投票</button>
+          <p class="proposal-note">免登入，同一瀏覽器每個提案限投一次。</p>
+        </form>
+        <section class="proposal-result" data-vote-result hidden>
+          <h2 tabindex="-1">投票結果</h2><p>這個瀏覽器已完成投票。</p>
+          <ul></ul><p class="proposal-total" data-vote-total></p>
+        </section>
+        <p class="other-poll"><a href="/feature-vote.html">另一項提案 · 雙語交辦貼 →</a></p>
+        <noscript>請開啟 JavaScript 進行投票。</noscript>
+      </section>
+    </div>
+    <section class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">從切換到收到譯文</h2>
+      <ol class="steps">
+        <li><strong>先替這個群選模式</strong><p>在群組開啟 <b>@選單 → 語言設定</b>，沿用選好的翻譯語言，將群組文字翻譯切到「需要時才翻」。其他群各自設定。</p></li>
+        <li><strong>大家照常聊天</strong><p>家人聊晚餐、同事報平安，萬語通保持安靜。這些一般文字不送翻譯，也不計每日翻譯額度。</p></li>
+        <li><strong>需要時，指定一句</strong><p>從選單點「翻譯一句」，輸入自己的話，或貼上想看懂的一句，再送出。譯文會出現在群裡；其他人的發言不會被一起翻。</p></li>
+      </ol>
+      <p class="quota"><strong>額度怎麼算？</strong> 只點按鈕或取消都不計次。免費群組原文和所有目標都在中、英、日、韓時免計；涉及印尼文等其他語言，成功翻譯一則原文依原規則計一次。需要每句都翻的群組可隨時切回自動。</p>
+    </section>
+    <section class="try" id="try" aria-labelledby="try-title">
+      <div class="try-intro"><h2 id="try-title">試一輪群組對話</h2><p>用兩位成員的固定例句，試試切換模式。回覆和計次只在這個網頁模擬，不會傳到 LINE 或使用你的翻譯額度。</p></div>
+      <div class="settings-row">
+        <label>示範群組 <select id="group"><option value="home">家庭群</option><option value="work">工作群</option></select></label>
+        <fieldset><legend>語言設定 · 群組文字翻譯</legend><label><input type="radio" name="mode" value="auto" checked>自動翻譯</label><label><input type="radio" name="mode" value="manual">需要時才翻</label></fieldset>
+      </div>
+      <div class="actors" id="actors"></div>
+      <div class="receipt"><h3>這個群的結果</h3><p id="counters" role="status"></p></div>
+      <ol class="events" id="events" aria-label="最近操作紀錄" aria-live="polite"></ol>
+    </section>
+  </div>
+</main>
+<footer class="end"><div class="wrap"><span>萬語通 WanyuTong</span><a href="#vote">回到功能投票 ↑</a></div></footer>
+</body></html>

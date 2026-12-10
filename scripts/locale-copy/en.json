@@ -936,7 +936,6 @@
   "官方聯絡管道": "Official Contact",
   "官方聯絡頁": "Official contact page",
   "官網": "Official website",
-  "官網 Blog 可能使用 Google AdSense 或其他廣告服務顯示內容型廣告，廣告服務可能使用 Cookie、裝置資訊、瀏覽器資訊與廣告識別資料；本服務不會把 LINE 訊息內容、翻譯內容或付款資料提供給廣告平台做內容販售。": "The official website blog may use Google AdSense or other advertising services to display content-based advertisements, and the advertising service may use cookies, device information, browser information and advertising identification materials; this service will not use LINE Message content, translation content or payment materials are provided to the advertising platform for content sales.",
   "官網付款入口與正式方案頁": "Official website payment entry and formal plan page",
   "官網及 LINE 同步說明付費以指定群組為單位。私訊可查看方案，既有已開通權益依原紀錄保留。": "Simultaneous instructions on the official website and LINE are paid in units of designated groups. The private message can view the plan, and the existing rights and interests are reserved according to the original records.",
   "官網整合圖片文字辨識的拍攝、操作與核對方法，舊網址保留導向。": "The official website integrates the shooting, operation and verification methods of image text recognition, and the old website is reserved for guidance.",
@@ -1775,7 +1774,6 @@
   "聯絡與錯誤回報": "Contacts and error returns",
   "聯絡萬語通與問題回報": "Contact WanyuTong and issue returns",
   "聯絡，提供時間、操作與已遮蔽個資的畫面。付款與退費問題請依上方說明及": "Contact to provide pictures of time, operation and masking of personal information. Please follow the above instructions and",
-  "聯繫。月費版、半年版、一年版與尊爵版請以官方 LINE Bot 產生的綠界連結或官網正式入口為準。付款連結開通或延長不等同信用卡週期自動續扣；是否啟用自動扣款以綠界付款頁與訂購畫面顯示為準。請勿相信陌生私訊、截圖轉傳或非官方連結。使用者應自行保管 LINE 帳號與手機安全，因帳號遭盜用、釣魚或社交工程造成的損失，本服務不負責。": "contact. Please use the official LINE Bot The generated green link or the official entrance of the official website shall prevail. The payment link is automatically renewed when the credit card cycle is activated or extended; whether the automatic deduction is enabled is based on the green world payment page and the ordering screen displayed. Do not believe unfamiliar private messages, screenshots to transfer or unofficial links. Users should keep it by themselves LINE The security of the account and mobile phone, and this service is not responsible for the loss caused by the theft of the account, phishing or social engineering.",
   "聯繫，我們將盡速協助處理。": "Contact, we will assist as soon as possible.",
   "聯繫，附上付款時間、LINE ID 與問題截圖。": "to contact us and include the payment time, LINE ID, and a screenshot of the issue.",
   "職場安全": "Career Safety",
@@ -2268,5 +2266,11 @@
   "LINE 群組譯文卡開放所有萬語通群組": "LINE translation cards are now available in all WanyuTong groups",
   "所有使用萬語通翻譯的 LINE 群組。": "All LINE groups that use WanyuTong translation.",
   "既有與新加入的群組預設開啟譯文卡。萬語通管理員可逐群關閉。符合卡片顯示條件的文字譯文會標示發言者並套用底色。較長的譯文及需要保留原格式的回覆會照原方式顯示。": "Translation cards are on by default in existing and newly joined groups. WanyuTong administrators can turn them off for individual groups. Eligible text translations appear in colored cards with the sender’s name. Longer translations and replies that require their original format continue to appear as before.",
-  "在譯文卡點「換我的顏色」，可選 20 種底色或無填色。儲存後，新色從你在該群的下一則譯文生效。首次儲存後若看到加好友邀請，可點「先不用，回群組」。尚未加萬語通好友的帳號，換色流程仍待實機驗證。": "Tap “換我的顏色” (Change my color) on a translation card and choose one of 20 background colors or no fill. Your choice takes effect on your next translation in that group. If you see an invitation to add WanyuTong after your first save, you can skip it and return to the group. The color-change flow for LINE accounts that have yet to add WanyuTong as a friend is pending testing on a real device."
+  "在譯文卡點「換我的顏色」，可選 20 種底色或無填色。儲存後，新色從你在該群的下一則譯文生效。首次儲存後若看到加好友邀請，可點「先不用，回群組」。尚未加萬語通好友的帳號，換色流程仍待實機驗證。": "Tap “換我的顏色” (Change my color) on a translation card and choose one of 20 background colors or no fill. Your choice takes effect on your next translation in that group. If you see an invitation to add WanyuTong after your first save, you can skip it and return to the group. The color-change flow for LINE accounts that have yet to add WanyuTong as a friend is pending testing on a real device.",
+  "付款連結可用於開通或延長方案。使用連結本身不會啟用信用卡定期扣款。是否啟用自動付款，以綠界（ECPay）付款頁與訂單畫面顯示為準。": "Use the payment link to activate a plan or extend its term. Using the link alone does not enable recurring card charges. To see whether automatic payment is enabled, check the ECPay payment page and order screen.",
+  "目前尚未啟用網站廣告。日後若啟用，Google AdSense 與參與投放的第三方供應商可能使用 Cookie、裝置資訊、瀏覽器資訊與廣告識別資料。本服務不會將 LINE 訊息內容、翻譯內容或付款資料提供給廣告平台作為販售內容。": "Website ads are currently disabled. If ads are enabled in the future, Google AdSense and participating third-party providers may use cookies, device information, browser information, and advertising identifiers. We do not provide LINE message content, translation content, or payment data to ad platforms for resale.",
+  "查看網站廣告與 Cookie 的隱私權說明": "Read the privacy policy on website ads and cookies",
+  "聯繫。月費版、半年版、一年版與尊爵版請以官方 LINE Bot 產生的綠界連結或官網正式入口為準。客服僅處理付款異常、補款、對帳與開通問題。": "to contact us. For payments, use the ECPay link generated by the official LINE Bot or the payment entry on our official website.",
+  "請勿相信陌生私訊、截圖轉傳或非官方連結。使用者應自行保管 LINE 帳號與手機安全，因帳號遭盜用、釣魚或社交工程造成的損失，本服務不負責。": "Do not believe unfamiliar private messages, screenshots to transfer or unofficial links. Users should keep it by themselves LINE The security of the account and mobile phone, and this service is not responsible for the loss caused by the theft of the account, phishing or social engineering.",
+  "聯繫。月費版、半年版、一年版與尊爵版請以官方 LINE Bot 產生的綠界連結或官網正式入口為準。": "to contact us. For payments, use the ECPay link generated by the official LINE Bot or the payment entry on our official website."
 }

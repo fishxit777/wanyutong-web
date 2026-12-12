@@ -1,6 +1,7 @@
 import { TOPIC_IDS } from "./wyt-support-content.mjs";
 
-const WORKER_HOST = /^[a-z0-9][a-z0-9-]{0,62}\.[a-z0-9][a-z0-9-]{0,62}\.workers\.dev$/u;
+const REVIEWED_WORKER_URL = 'https://wanyutong-support-ai.11stars.workers.dev/v1/chat';
+const LOOPBACK = new Set(['127.0.0.1', 'localhost', '[::1]']);
 const SENSITIVE = /(?:\b(?:https?:\/\/|www\.)|[\p{L}\p{N}.+_-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}|@[\p{Script=Latin}\d_]{2,}|(?:\d[\s+()\-./－()（）]*){6,}|\b[\da-z]{3,}(?:-[\da-z]{2,}){2,}\b|\b(?=[a-z0-9]*\d)[a-z0-9]{10,}\b|訂單(?:號碼|編號)|订单(?:号码|编号)|交易編號|交易编号|手機號碼|手机号码|身分證|身份证|驗證碼|验证码|住址|地址是|電子郵件是|电子邮件是|信箱是|密碼|密码|\b(?:password|passcode|otp|credit card|email address|phone number|home address|order (?:number|id)|transaction (?:number|id)|nomor (?:pesanan|transaksi|telepon)|alamat (?:rumah|email)|kata sandi)\b|注文番号|電話番号|パスワード|認証コード|주문 번호|전화번호|비밀번호|인증 코드)/iu;
 const PERSONAL_CASE = /(?:訂單|订单|交易|付款證明|付款证明|收據|收据|發票|发票|我叫|我的姓名|我的名字|聯絡地址|联系地址|\b(?:invoice|receipt|name is|my name|pesanan|transaksi|nama saya|bukti bayar)\b|支払い明細|領収書|氏名|名前は|거래 내역|영수증|이름은)/iu;
 const SAFE_LEAD = /^[\p{L}\p{M}\s。、，．！？「」『』,.'’!?¿¡-]+$/u;
@@ -50,14 +51,14 @@ export const AI_COPY = {
   },
 };
 
-export function getSupportAiEndpoint(value) {
+export function getSupportAiEndpoint(value, previewOrigin) {
   if (!value) return "";
   try {
     const url = new URL(value);
-    if (url.protocol !== "https:" || !WORKER_HOST.test(url.hostname) ||
-        url.port || url.username || url.password || url.search || url.hash ||
-        url.pathname !== "/v1/chat") return "";
-    return url.href;
+    if (url.href === REVIEWED_WORKER_URL) return REVIEWED_WORKER_URL;
+    if (!previewOrigin || !LOOPBACK.has(url.hostname) || !/^https?:$/u.test(url.protocol)) return "";
+    const preview = new URL("/local-support-ai", previewOrigin);
+    return url.href === preview.href ? preview.href : "";
   } catch {
     return "";
   }
@@ -77,13 +78,14 @@ export function isUsageFollowup(question, locale, previousTopic) {
 }
 
 export async function requestSupportAi(endpoint, { locale, question, previousTopic }, signal) {
-  if (!endpoint || signal?.aborted || !isPublicAiQuestion(question, locale, previousTopic)) return null;
+  const destination = getSupportAiEndpoint(endpoint, globalThis.location?.origin);
+  if (!destination || signal?.aborted || !isPublicAiQuestion(question, locale, previousTopic)) return null;
   const controller = new AbortController();
   const abort = () => controller.abort();
   const timeout = setTimeout(abort, 4000);
   signal?.addEventListener("abort", abort, { once: true });
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch(destination, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

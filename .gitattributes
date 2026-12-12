@@ -2,3 +2,6 @@ assets/wanyutong-locales.css text eol=lf
 assets/wanyutong-locale-menu.js text eol=lf
 assets/wanyutong-complete-guide-captions.js text eol=lf
 assets/guide-captions/*.vtt text eol=lf
+assets/proposal-preview.css text eol=lf
+assets/proposal.js text eol=lf
+assets/proposal.v2.js text eol=lf

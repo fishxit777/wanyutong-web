@@ -1,10 +1,13 @@
 // Dependency-free, local-only regression tests. No real requests or user data.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import test from 'node:test';
+import { getSupportAiEndpoint, requestSupportAi } from '../assets/wyt-support-ai.mjs';
+import { SUPPORT_AI_URL } from '../assets/wyt-support-ai-config.mjs';
 
 const root = new URL('../', import.meta.url);
 const workerSource = readFileSync(new URL('sw.js', root), 'utf8');
@@ -225,10 +228,89 @@ test('legacy pixels are removed and tracked pages bound request referrers to ori
     assert.ok(!html.includes('/track/pixel'), name);
     if (!html.includes('wanyutong-analytics.js')) continue;
     pages += 1;
-    assert.match(html, /<meta name="referrer" content="origin">/, name);
+    assert.match(html, /<meta name="referrer" content="strict-origin">/, name);
     assert.equal((html.match(/src="assets\/wanyutong-analytics\.js\?v=20261122-static-site-locales-v2"/g) || []).length, 1, name);
   }
   assert.equal(pages, 24);
+});
+
+test('six-language pages apply the document restrictions before external resources', () => {
+  let count = 0;
+  for (const prefix of ['', 'en/', 'id/', 'ja/', 'ko/', 'zh-cn/']) {
+    const directory = new URL(prefix, root);
+    for (const name of readdirSync(directory).filter((file) => file.endsWith('.html'))) {
+      const page = prefix + name;
+      const html = readFileSync(new URL(name, directory), 'utf8');
+      const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+      if (page === 'google3ba367f41a0000ba.html') continue;
+      assert.ok(head, page);
+      const policies = Array.from(head.matchAll(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/g));
+      assert.equal(policies.length, 1, page);
+      assert.match(policies[0][1], /(?:^|; )base-uri 'none'(?:;|$)/, page);
+      assert.match(policies[0][1], /(?:^|; )object-src 'none'(?:;|$)/, page);
+      const poll = ['feature-vote.html', 'vote-on-demand.html'].includes(page);
+      assert.match(policies[0][1], poll ? /form-action 'none'/ : /form-action 'self'/, page);
+      if (poll) assert.match(policies[0][1], /script-src 'self';.*frame-src 'self' https:\/\/script\.google\.com https:\/\/\*\.googleusercontent\.com/, page);
+      const referrers = Array.from(head.matchAll(/<meta name="referrer" content="strict-origin">/g));
+      assert.equal(referrers.length, 1, page);
+      const firstResource = head.search(/<(?:link|script)\b/i);
+      if (firstResource >= 0) {
+        assert.ok(firstResource > policies[0].index, page);
+        assert.ok(firstResource > referrers[0].index, page);
+      }
+      count += 1;
+    }
+  }
+  assert.equal(count, 183);
+});
+
+test('FAQ assistant accepts only the reviewed production destination or same-loopback preview', () => {
+  assert.equal(getSupportAiEndpoint(SUPPORT_AI_URL), SUPPORT_AI_URL);
+  assert.equal(getSupportAiEndpoint('https://faq.unreviewed.workers.dev/v1/chat'), '');
+  assert.equal(getSupportAiEndpoint(SUPPORT_AI_URL + '?sample=1'), '');
+  for (const origin of ['http://127.0.0.1:8181', 'http://localhost:8181', 'http://[::1]:8181']) {
+    const local = origin + '/local-support-ai';
+    assert.equal(getSupportAiEndpoint(local, origin), local);
+    assert.equal(getSupportAiEndpoint(local), '');
+    assert.equal(getSupportAiEndpoint(local, 'https://wanyutong.tw'), '');
+    assert.equal(getSupportAiEndpoint(local, origin.replace('8181', '8182')), '');
+  }
+});
+
+test('FAQ fetch revalidates its destination before sending question data', async (t) => {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (...args) => {
+    calls.push(args);
+    return Response.json({ topic: 4, focus: 'usage_status' });
+  });
+  const question = { locale: 'en', question: 'How do I check my group quota?', previousTopic: null };
+  assert.equal(await requestSupportAi('https://faq.unreviewed.workers.dev/v1/chat', question), null);
+  assert.equal(calls.length, 0);
+  assert.equal((await requestSupportAi(SUPPORT_AI_URL, question)).id, 4);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][0], SUPPORT_AI_URL);
+  assert.equal(calls[0][1].redirect, 'error');
+  assert.equal(calls[0][1].credentials, 'omit');
+});
+
+test('downloaded local SRI assets match the written pins without line-ending conversion', () => {
+  const seen = new Set();
+  for (const prefix of ['', 'en/', 'id/', 'ja/', 'ko/', 'zh-cn/']) {
+    const directory = new URL(prefix, root);
+    for (const name of readdirSync(directory).filter((file) => file.endsWith('.html'))) {
+      const html = readFileSync(new URL(name, directory), 'utf8');
+      for (const match of html.matchAll(/<(?:link|script)\b([^>]*\bintegrity\s*=[^>]*)>/gi)) {
+        const attrs = Object.fromEntries(Array.from(match[1].matchAll(/([\w-]+)\s*=\s*["']([^"']*)["']/g), (attr) => [attr[1], attr[2]]));
+        const source = new URL(attrs.src || attrs.href, new URL(prefix, origin));
+        if (source.origin !== origin) continue;
+        if (seen.has(source.pathname + ' ' + attrs.integrity)) continue;
+        const bytes = readFileSync(new URL('.' + source.pathname, root));
+        assert.equal('sha384-' + createHash('sha384').update(bytes).digest('base64'), attrs.integrity, source.pathname);
+        seen.add(source.pathname + ' ' + attrs.integrity);
+      }
+    }
+  }
+  assert.ok(seen.size >= 6);
 });
 
 test('external executable scripts use reviewed versions and browser integrity enforcement', () => {

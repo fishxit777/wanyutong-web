@@ -35,6 +35,11 @@ LOCALES = {
     'id': ('id', 'Bahasa Indonesia', 'ID', 'Bahasa'),
 }
 LOCALE_FOLDERS = {'zh-Hans': 'zh-cn'}
+BROWSER_POLICY = "base-uri 'none'; object-src 'none'; form-action 'self'"
+POLICY_META = re.compile(r'''<meta\b(?=[^>]*\bhttp-equiv\s*=\s*["']Content-Security-Policy["'])[^>]*>''', re.I)
+REFERRER_META = re.compile(r'''<meta\b(?=[^>]*\bname\s*=\s*["']referrer["'])[^>]*>''', re.I)
+HEAD_START = re.compile(r'<head\b[^>]*>', re.I)
+CHARSET_META = re.compile(r'<meta\b(?=[^>]*\bcharset\s*=)[^>]*>', re.I)
 # This campaign uses the approved Traditional Chinese copy.
 UNLOCALIZED = {'google3ba367f41a0000ba.html', 'blog-image-ocr-checklist.html', 'feature-vote.html'}
 HIDDEN_ELEMENTS = {'script', 'style', 'template', 'svg', 'math'}
@@ -161,6 +166,65 @@ def pages_at(root: Path) -> list[str]:
 
 def read_page(root: Path, filename: str) -> BeautifulSoup:
     return BeautifulSoup((root / filename).read_text(encoding='utf-8-sig'), 'html.parser')
+
+
+def apply_browser_policy(page: str) -> str:
+    policies = POLICY_META.findall(page)
+    if len(policies) > 1:
+        raise ValueError('Use one document Content Security Policy')
+    if policies:
+        policy = policies[0]
+        content = BeautifulSoup(policy, 'html.parser').meta.get('content', '')
+        directives = [directive.split() for directive in content.split(';') if directive.strip()]
+        allowed = {name: values for name, *values in directives}
+        if len(directives) != len(allowed):
+            raise ValueError('Remove duplicate document policy directives')
+        if not all(allowed.get(name) == ["'none'"] for name in ('base-uri', 'object-src')):
+            raise ValueError('Document policy must disable base elements and plugins')
+        if allowed.get('form-action') not in (["'none'"], ["'self'"]):
+            raise ValueError('Document policy must restrict native form submissions')
+    else:
+        policy = f'<meta http-equiv="Content-Security-Policy" content="{BROWSER_POLICY}">'
+    newline = '\r\n' if '\r\n' in page else '\n'
+    referrer = '<meta name="referrer" content="strict-origin">'
+    controls = f'{newline}  {policy}{newline}  {referrer}'
+
+    def insertion_offset(text: str) -> int:
+        head = HEAD_START.search(text)
+        head_end = text.lower().find('</head', head.end())
+        if head_end < 0:
+            raise ValueError('Document head is not closed')
+        charset = CHARSET_META.search(text, head.end(), head_end)
+        return charset.end() if charset else head.end()
+
+    if policies and REFERRER_META.findall(page) == [referrer] and page.startswith(controls, insertion_offset(page)):
+        return page
+    cleaned = page
+    for pattern in (POLICY_META, REFERRER_META):
+        cleaned = re.sub(r'^[ \t]*' + pattern.pattern + r'[ \t]*\r?\n', '', cleaned, flags=re.I | re.M)
+        cleaned = pattern.sub('', cleaned)
+    offset = insertion_offset(cleaned)
+    if not cleaned[offset:].startswith(('\n', '\r\n')):
+        controls += newline
+    return cleaned[:offset] + controls + cleaned[offset:]
+
+
+def harden(root: Path, check: bool) -> None:
+    directories = (root, *(root / LOCALE_FOLDERS.get(locale, locale) for locale in LOCALES if locale != 'zh'))
+    changed = []
+    for directory in directories:
+        for path in sorted(directory.glob('*.html')):
+            raw = path.read_bytes().decode('utf-8')
+            if not HEAD_START.search(raw):
+                continue  # Bare site ownership verification file.
+            revised = apply_browser_policy(raw)
+            if revised != raw:
+                changed.append(path.relative_to(root).as_posix())
+                if not check:
+                    path.write_bytes(revised.encode('utf-8'))
+    if check and changed:
+        raise ValueError('Stale browser policy: ' + ', '.join(changed))
+    print(f'Browser policy: {len(changed)} files updated.')
 
 
 def json_write(path: Path, data: object) -> None:
@@ -498,7 +562,7 @@ def build(root: Path, output: Path, maps: Path, locales: list[str], include_root
         for filename in sorted(pages):
             base = root if locale == 'zh' else source
             page = render_page(base, filename, locale, pages, translations, assets)
-            (destination / filename).write_text(page, encoding='utf-8')
+            (destination / filename).write_text(apply_browser_policy(page), encoding='utf-8')
     print(f'Rendered {len(pages)} pages for {", ".join(rendered)}.')
 
 
@@ -507,6 +571,9 @@ def main():
     commands = parser.add_subparsers(dest='command', required=True)
     extraction = commands.add_parser('extract', help='Write the source string catalog')
     generation = commands.add_parser('build', help='Generate localized pages from translation maps')
+    hardening = commands.add_parser('harden', help='Apply the shared browser policy to existing pages')
+    hardening.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
+    hardening.add_argument('--check', action='store_true')
     for command in (extraction, generation):
         command.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
         command.add_argument('--output', type=Path, required=True)
@@ -519,6 +586,8 @@ def main():
     args = parser.parse_args()
     if args.command == 'extract':
         extract(args.root, args.output)
+    elif args.command == 'harden':
+        harden(args.root, args.check)
     else:
         build(args.root, args.output, args.maps, args.locale or list(LOCALES)[1:],
               args.include_root, args.rendered_root, args.allow_incomplete)

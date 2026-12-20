@@ -139,7 +139,7 @@
       'TITLE:LINE 多國翻譯與工作管理',
       'EMAIL;TYPE=INTERNET:wanyutong29@gmail.com',
       'URL:https://wanyutong.tw/',
-      'NOTE:官方 LINE @969wpxno｜LINE 群組多國翻譯與工作管理',
+      'NOTE:官方 LINE @wanyutongtw｜LINE 群組多國翻譯與工作管理',
       'END:VCARD'
     ];
     var blob = new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });

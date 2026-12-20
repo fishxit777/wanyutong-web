@@ -8,7 +8,7 @@ import vm from 'node:vm';
 const root = new URL('../', import.meta.url);
 const source = readFileSync(new URL('assets/wanyutong-analytics.js', root), 'utf8');
 const endpoint = 'https://one1stars-line-bot.onrender.com/track/event';
-const line = 'https://line.me/R/ti/p/@969wpxno';
+const line = 'https://line.me/R/ti/p/@wanyutongtw';
 
 function harness(options = {}) {
   const beacons = [], fetches = [], listeners = new Map();
@@ -82,7 +82,7 @@ test('public site keeps the existing tracker coverage when publishing the scenar
       untracked++;
     }
     const trackable = indexable && !untrackedGuides.has(name);
-    assert.equal((html.match(/src="assets\/wanyutong-analytics\.js\?v=20261122-static-site-locales-v2"/g) || []).length, trackable ? 1 : 0, name);
+    assert.equal((html.match(/src="assets\/wanyutong-analytics\.js\?v=20261220-official-line-id"/g) || []).length, trackable ? 1 : 0, name);
     assert.ok(!html.includes('/track/pixel'), name);
     if (!trackable) continue;
     tracked++;
@@ -147,14 +147,14 @@ test('administrator exclusion applies on initial load and later click', () => {
 test('LINE mouse, keyboard and middle-button activations count only official outbound links', async () => {
   const h = harness({ url: 'https://wanyutong.tw/join.html' });
   h.click();
-  h.click('https://line.me/ti/p/@969wpxno', { detail: 0 }); // Enter triggers native click.
+  h.click('https://line.me/ti/p/@wanyutongtw', { detail: 0 }); // Enter triggers native click.
   h.click(line, { type: 'auxclick', button: 1, textNode: true });
   h.click(line, { button: 1 }); // The preceding middle-button click is ignored.
   h.click(line, { type: 'auxclick', button: 2 });
   h.click('join.html');
   h.click('https://line.me/R/ti/p/@someoneelse');
-  h.click('https://line.me.example.com/R/ti/p/@969wpxno');
-  h.click('https://user:password@line.me/R/ti/p/@969wpxno');
+  h.click('https://line.me.example.com/R/ti/p/@wanyutongtw');
+  h.click('https://user:password@line.me/R/ti/p/@wanyutongtw');
   h.click(line, { defaultPrevented: true });
   h.click(line, { isTrusted: false });
   const events = await h.payloads();
@@ -218,8 +218,8 @@ test('UUID fallback is valid and a missing crypto implementation fails without b
 
 test('service worker versions the new script and never adds the tracking API to its cache', () => {
   const sw = readFileSync(new URL('sw.js', root), 'utf8');
-  assert.match(sw, /20261122-static-site-locales-v2/);
-  assert.ok(sw.includes("'./assets/wanyutong-analytics.js?v=20261122-static-site-locales-v2'"));
+  assert.match(sw, /20261220-official-line-id/);
+  assert.ok(sw.includes("'./assets/wanyutong-analytics.js?v=20261220-official-line-id'"));
   assert.ok(!sw.includes(endpoint));
   assert.match(sw, /request.method === 'GET'/);
 });

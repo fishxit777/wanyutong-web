@@ -16,7 +16,7 @@ from bs4 import BeautifulSoup, Comment, Doctype, NavigableString, ProcessingInst
 
 
 ORIGIN = 'https://wanyutong.tw'
-SHARED_SCRIPT_REVISION = '20261122-static-site-locales-v2'
+SHARED_SCRIPT_REVISION = '20261220-official-line-id'
 SHARED_SCRIPTS = {
     'assets/wanyutong-app.js',
     'assets/wanyutong-card.js',
@@ -53,7 +53,7 @@ STRUCTURED_LINKS = {'url', '@id', 'mainEntityOfPage', 'item'}
 COMMANDS = re.compile(
     r'[@＠](?:(?:語言設定|多語)(?: (?:繁體中文|簡體中文|中文|英文|日文|韓文|印尼文|越南文|泰文|菲律賓語)){1,8}'
     r'|恢復置頂提醒|群組狀態|支援語言|語言設定|新手教學|說明|選單|多語|語言|方案|到期|'
-    r'秘書|祕書|客服|姓名|969wpxno|wanyutongtw)', re.I
+    r'秘書|祕書|客服|姓名|wanyutongtw)', re.I
 )
 TRANSLATABLE = re.compile(r'[A-Za-z\u3400-\u9FFF]')
 PROTECTED_LABELS = {'LINE', 'LINE Bot', 'WanyuTong', '萬語通', 'OCR', 'AI', 'SOP', 'FAQ', 'Gmail',

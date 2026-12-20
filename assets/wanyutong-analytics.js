@@ -106,7 +106,7 @@
       var url = new URL(anchor.getAttribute('href'), window.location.href);
       return url.protocol === 'https:' && url.hostname === 'line.me' &&
         !url.username && !url.password && !url.port &&
-        /^\/(?:R\/)?ti\/p\/@969wpxno\/?$/.test(url.pathname);
+        /^\/(?:R\/)?ti\/p\/@wanyutongtw\/?$/.test(url.pathname);
     } catch (error) { return false; }
   }
 

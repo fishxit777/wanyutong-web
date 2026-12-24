@@ -3394,7 +3394,7 @@ var i18n = {
 // ─── 套用語言到 DOM ───
 function applyLang(lang) {
   var t = i18n[lang];
-  if (t['site.title']) document.title = t['site.title'];
+  if (!document.documentElement.hasAttribute('data-wyt-static-locale') && t['site.title']) document.title = t['site.title'];
   function s(id, key) { var el = document.getElementById(id); if (el && t[key]) el.textContent = t[key]; }
   function h(id, key) { var el = document.getElementById(id); if (el && t[key]) el.innerHTML = t[key]; }
   function q(sel, key) { var el = document.querySelector(sel); if (el && t[key]) el.textContent = t[key]; }

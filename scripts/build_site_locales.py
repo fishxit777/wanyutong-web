@@ -41,7 +41,7 @@ REFERRER_META = re.compile(r'''<meta\b(?=[^>]*\bname\s*=\s*["']referrer["'])[^>]
 HEAD_START = re.compile(r'<head\b[^>]*>', re.I)
 CHARSET_META = re.compile(r'<meta\b(?=[^>]*\bcharset\s*=)[^>]*>', re.I)
 # This campaign uses the approved Traditional Chinese copy.
-UNLOCALIZED = {'google3ba367f41a0000ba.html', 'blog-image-ocr-checklist.html', 'feature-vote.html'}
+UNLOCALIZED = {'google3ba367f41a0000ba.html', 'blog-image-ocr-checklist.html', 'feature-vote.html', 'vote-on-demand.html'}
 HIDDEN_ELEMENTS = {'script', 'style', 'template', 'svg', 'math'}
 LANGUAGE_CONTROL_CLASSES = {'wyt-language', 'lang-toggle', 'language-switch', 'article-lang-switch'}
 TEXT_ATTRIBUTES = {'alt', 'aria-label', 'aria-description', 'placeholder', 'title', 'data-label'}
@@ -53,7 +53,7 @@ STRUCTURED_LINKS = {'url', '@id', 'mainEntityOfPage', 'item'}
 COMMANDS = re.compile(
     r'[@＠](?:(?:語言設定|多語)(?: (?:繁體中文|簡體中文|中文|英文|日文|韓文|印尼文|越南文|泰文|菲律賓語)){1,8}'
     r'|恢復置頂提醒|群組狀態|支援語言|語言設定|新手教學|說明|選單|多語|語言|方案|到期|'
-    r'秘書|祕書|客服|姓名|wanyutongtw)', re.I
+    r'(?:秘書|祕書)(?: (?:說明|狀態|摘要|報表))?|客服|姓名|wanyutongtw)', re.I
 )
 TRANSLATABLE = re.compile(r'[A-Za-z\u3400-\u9FFF]')
 PROTECTED_LABELS = {'LINE', 'LINE Bot', 'WanyuTong', '萬語通', 'OCR', 'AI', 'SOP', 'FAQ', 'Gmail',
@@ -479,12 +479,78 @@ def root_page(source: Path, filename: str, assets: dict[str, str]) -> str:
     return raw
 
 
+# Rendered snapshots may still contain the legacy homepage title.
+# Limit these translations to the title element of the reviewed routes.
+SUBPAGE_TITLES = {
+    "contact.html": {
+        "zh": "萬語通聯絡客服｜立即開始翻譯",
+        "zh-Hans": "联系客服与反馈问题｜万语通 WanyuTong",
+        "en": "Contact Support and Report a Problem | WanyuTong",
+        "ja": "お問い合わせ・不具合の報告｜WanyuTong",
+        "ko": "고객 지원 및 문제 신고 | WanyuTong",
+        "id": "Hubungi Tim Dukungan dan Laporkan Masalah | WanyuTong"
+    },
+    "engine.html": {
+        "zh": "萬語通引擎差異｜DeepL 專業翻譯引擎",
+        "zh-Hans": "DeepL 翻译引擎与译文质量｜万语通 WanyuTong",
+        "en": "DeepL Translation Engine and Translation Quality | WanyuTong",
+        "ja": "DeepLの翻訳エンジンと翻訳品質｜WanyuTong",
+        "ko": "DeepL 번역 엔진과 번역 품질 | WanyuTong",
+        "id": "Mesin Penerjemah DeepL dan Kualitas Terjemahan | WanyuTong"
+    },
+    "features.html": {
+        "zh": "萬語通功能｜LINE 多國翻譯機器人",
+        "zh-Hans": "LINE 群组翻译、摘要与记录功能｜万语通 WanyuTong",
+        "en": "LINE Group Translation, Summaries and Records | WanyuTong",
+        "ja": "LINEグループの翻訳・要約・記録機能｜WanyuTong",
+        "ko": "LINE 그룹 대화 번역·요약·기록 기능 | WanyuTong",
+        "id": "Fitur Terjemahan, Ringkasan, dan Riwayat Obrolan Grup LINE | WanyuTong"
+    },
+    "industries.html": {
+        "zh": "萬語通適用產業｜工廠、工地、看護、餐飲",
+        "zh-Hans": "工厂、工地、护理与餐饮业的多语言沟通｜万语通 WanyuTong",
+        "en": "Translation for Factories, Construction, Care and Food Service | WanyuTong",
+        "ja": "工場・建設現場・介護・飲食業での多言語対応｜WanyuTong",
+        "ko": "공장·건설 현장·돌봄·외식업의 다국어 소통 | WanyuTong",
+        "id": "Komunikasi Multibahasa di Pabrik, Proyek Konstruksi, Layanan Perawatan, dan Restoran | WanyuTong"
+    },
+    "pricing.html": {
+        "zh": "萬語通收費方案｜免費、月費、半年、一年、尊爵版",
+        "zh-Hans": "免费版与付费群组方案价格｜万语通 WanyuTong",
+        "en": "Pricing for Free and Paid LINE Group Plans | WanyuTong",
+        "ja": "無料版とグループ向け有料プランの料金｜WanyuTong",
+        "ko": "무료 플랜과 그룹용 유료 플랜 요금 | WanyuTong",
+        "id": "Harga Paket Gratis dan Berbayar untuk Grup LINE | WanyuTong"
+    },
+    "start.html": {
+        "zh": "萬語通如何開始｜加入 LINE Bot 與群組教學",
+        "zh-Hans": "新手指南：将翻译机器人加入 LINE 群组｜万语通 WanyuTong",
+        "en": "How to Add the Translation Bot to a LINE Group | WanyuTong",
+        "ja": "LINEグループに翻訳ボットを追加する方法｜WanyuTong",
+        "ko": "LINE 그룹에 번역 봇을 추가하는 방법 | WanyuTong",
+        "id": "Cara Menambahkan Bot Penerjemah ke Grup LINE | WanyuTong"
+    },
+    "terms.html": {
+        "zh": "萬語通條款｜使用條款、隱私政策、退費規定",
+        "zh-Hans": "使用条款、隐私与退款规定｜万语通 WanyuTong",
+        "en": "Terms of Service, Privacy and Refunds | WanyuTong",
+        "ja": "利用規約・プライバシー・返金について｜WanyuTong",
+        "ko": "이용약관, 개인정보 처리 및 환불 정책 | WanyuTong",
+        "id": "Ketentuan Layanan, Privasi, dan Pengembalian Dana | WanyuTong"
+    }
+}
+
+
 def render_page(source: Path, filename: str, locale: str, pages: set[str],
                 translations: dict[str, str], assets: dict[str, str]) -> str:
     if locale == 'zh':
         return root_page(source, filename, assets)
     soup = read_page(source, filename)
     structures = list(structured_data(soup))
+    titles = SUBPAGE_TITLES.get(filename, {})
+    title = soup.head.title if soup.head else None
+    replace_title = (title is not None and locale in titles and
+                     title.string in (titles['zh'], '萬語通 WanyuTong｜跨語言工作溝通、摘要與紀錄'))
     for node in copy_nodes(soup, structures):
         key = normalize(node.value)
         translated = translations.get(key, '')
@@ -492,6 +558,8 @@ def render_page(source: Path, filename: str, locale: str, pages: set[str],
             translated = node.english
         if translated:
             node.set(translated)
+    if replace_title:
+        title.string = titles[locale]
     rewrite_links(soup, locale, pages)
     for track in soup.select('#complete-guide video[data-guide-captions] track[kind="subtitles"]'):
         track.attrs.pop('default', None)

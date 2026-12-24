@@ -51,6 +51,24 @@ class VisibleContent(HTMLParser):
 
 
 class ContentRefreshTests(unittest.TestCase):
+    def test_localized_commands_terms_and_disclosures(self):
+        for folder in ("", "zh-cn", "en", "id", "ko", "ja"):
+            with self.subTest(folder=folder):
+                path = ROOT / folder
+                features = (path / "features.html").read_text(encoding="utf-8")
+                terms = (path / "terms.html").read_text(encoding="utf-8")
+                privacy = (path / "privacy.html").read_text(encoding="utf-8")
+                for attribute, term in enumerate(("說明", "狀態", "摘要", "報表"), 1):
+                    self.assertRegex(features, rf'id="secretary-step-{attribute}-command"[^>]*>\s*@祕書 {term}\s*<')
+                for section, expected in (("tos", 8), ("privacy", 7)):
+                    body = terms.split(f'id="acc-{section}"', 1)[1].split("</div>", 1)[0]
+                    self.assertEqual(body.count("<strong>"), expected)
+                    if section == "tos":
+                        self.assertIn("50", body.split("</p>", 1)[0])
+                for name in ("IndexedDB", "Cloudflare", "Render", "Google"):
+                    self.assertIn(name, privacy)
+                self.assertNotRegex(privacy, r'<(?:script|iframe)[^>]+src="[^"]*(?:googlesyndication|doubleclick\.net)')
+
     # Never include full HTML/account metadata in assertion error output.
     def assertIn(self, member, container, msg=None):
         self.assertTrue(member in container, msg or "Expected content fragment missing")
@@ -110,7 +128,12 @@ class ContentRefreshTests(unittest.TestCase):
         urls = {node.find("s:loc", ns).text: node.find("s:lastmod", ns).text for node in sitemap}
         self.assertNotIn("https://wanyutong.tw/" + MERGED, urls)
         for name in GUIDES + ("editorial.html", "terms.html"):
-            self.assertEqual(UPDATE, urls["https://wanyutong.tw/" + name], name)
+            expected_update = "2026-11-18" if name == "blog-free-paid-plans.html" else UPDATE
+            self.assertEqual(expected_update, urls["https://wanyutong.tw/" + name], name)
+            if name in GUIDES:
+                blocks = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', self.read(name), re.S)
+                self.assertEqual([expected_update], [json.loads(b)["dateModified"] for b in blocks
+                                                    if json.loads(b).get("@type") == "Article"], name)
         for name in SCENARIO_GUIDES + ("blog.html", "join.html"):
             self.assertEqual("2026-11-19", urls["https://wanyutong.tw/" + name], name)
         for name in ("pricing.html", "faq.html"):

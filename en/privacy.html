@@ -34,7 +34,7 @@
 <a href="/en/terms.html">Terms of Service</a>
 <a href="/en/contact.html">Contact</a>
 </nav>
-<details class="wyt-language"><summary aria-label="Language: English" data-compact="EN"><span>English</span></summary><div aria-label="Language" class="wyt-language-options"><a href="/privacy.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-cn/privacy.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a aria-current="page" href="/en/privacy.html" hreflang="en" lang="en">English</a><a href="/ja/privacy.html" hreflang="ja" lang="ja">日本語</a><a href="/ko/privacy.html" hreflang="ko" lang="ko">한국어</a><a href="/id/privacy.html" hreflang="id" lang="id">Bahasa Indonesia</a></div></details></header>
+<details class="wyt-language"><summary aria-label="Language: English" data-compact="EN"><span>English</span></summary><div aria-label="Language" class="wyt-language-options"><a href="/privacy.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-cn/privacy.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> <a aria-current="page" href="/en/privacy.html" hreflang="en" lang="en">English</a><a href="/ja/privacy.html" hreflang="ja" lang="ja">日本語</a><a href="/ko/privacy.html" hreflang="ko" lang="ko">한국어</a> <a href="/id/privacy.html" hreflang="id" lang="id">Bahasa Indonesia</a></div></details></header>
 <main>
 <div class="eyebrow">// Privacy Policy</div>
 <h1>Privacy Policy</h1>
@@ -43,7 +43,7 @@
 <p class="meta">Last updated: 2026-12-25</p>
 </div>
 <h2>1. Data we may collect</h2>
-<p>To provide our LINE Bot and website services, we may process LINE user IDs, group IDs, language settings, translation counts, expiration status, payment and activation records, necessary system and error logs, website browsing records, and information users voluntarily provide for support.</p>
+<p>To provide the LINE bot and website, we may process LINE user IDs, group IDs, language settings, translation counts, expiry status, payment and activation records, necessary system and error logs, website browsing records and information you choose to share with support.</p>
 <p>Our first-party website analytics record only the public page name and referring domain in the page and referral fields. We do not retain the path or query parameters of a referring URL or use private source text submitted for translation to track website use. Legacy first-party traffic records include browser information, source IP address, and time. New page-view and LINE link-click events do not store IP addresses, browser information, or visitor identifiers. Hosting providers and security systems may still process IP addresses. Hosting or other providers may also process related technical logs to establish connections, maintain security, and provide services.</p>
 <p>We count public page views separately from clicks on links to the official WanyuTong LINE account. Your browser sends the event version, event type, public page name, referring site if available, and a new random ID for each event to our analytics service on Render. The ID prevents double counting. The event fields contain no LINE member IDs, chat content or visitor identification cookies. Clicks do not tell us how many people added the account as a friend or how many unique visitors came to the site.</p>
 <p><strong>AI support on the homepage</strong></p>
@@ -51,7 +51,7 @@
 <p id="website-polls"><strong>Feature polls and browser identifiers</strong></p>
 <p>When you open a poll, the site creates or reads a random code for that proposal in your browser’s IndexedDB. It sends the code and proposal ID to Google Apps Script to check whether this browser has already voted. Your choice is sent only when you submit your vote. Clearing site data removes the code from your browser without withdrawing a vote you already submitted.</p>
 <h2>2. Translation and message processing</h2>
-<p>When you use text translation, image OCR, speech-to-text, or summarization in WanyuTong, relevant content may be sent to LINE, DeepL, OpenAI, Anthropic, or other necessary service providers depending on the feature. See the section below for the text-based risk checks and notification scope. We do not make additional paid image OCR calls for security scans. Users should manually verify important medical, legal, financial, contractual, and occupational safety content.</p>
+<p>When you translate text, extract text from images, transcribe speech or request a summary, we may send the relevant content to LINE, DeepL, OpenAI, Anthropic or another provider needed for that feature. The next section on risk detection explains what we check and when we notify the administrator. We do not make additional paid OCR requests for safety checks. Review important medical, legal, financial, contractual and workplace safety information yourself.</p>
 <h2>3. Why we use data</h2>
 <ul>
 <li>Provide translation, OCR, speech, summarization, reporting, search, and group management features.</li>
@@ -60,30 +60,30 @@
 <li>Analyze website traffic, improve content, and measure advertising performance.</li>
 </ul>
 <h2>4. Chat safety risk detection</h2>
-<p>Content risk rules check the text and links actually sent to the Bot. If a user requests image translation, the rules may reuse text already extracted by that feature. Security checks do not make additional paid OCR calls. Images without extracted text cannot be treated as security-scanned. WanyuTong does not read other LINE conversations the Bot has not joined or received.</p>
-<p>Events that meet the notification threshold are sent to the sole private administrator for manual review, using only a fixed risk category, an incident reference, and recommended action. We do not forward customer source text or free-form summaries. Low-risk signals may be kept only in audit logs. Content concerns and platform sleep, quota, or delay are yellow alerts and do not establish an intrusion. Red alerts are reserved for actual system security incidents. An advance warning does not establish unlawful conduct or a crime and does not automatically trigger a public accusation or user block. Delivery depends on host and channel availability.</p>
+<p>We check text sent to the bot and links in those messages. When you request image translation, we may reuse the text that OCR has already extracted. We do not make a separate paid OCR request for safety checks. An image from which no text was extracted cannot be considered scanned for safety. WanyuTong does not read other LINE conversations the bot has not joined or messages it has not received.</p>
+<p>When an event meets the notification threshold, we privately notify a single administrator for review. The notification contains only a predefined risk category, an event reference and recommended action. We do not forward customers’ original messages or free-form summaries. Low-risk signals may appear only in audit logs. Yellow warnings cover content concerns, server sleep, usage limits and delays. They do not establish that an intrusion occurred. We reserve red alerts for actual system security incidents. A warning does not establish illegal or criminal activity and does not automatically lead to a public accusation or a block on the user. Delivery depends on the availability of the host and notification channels.</p>
 <h2>5. Website advertising and cookies</h2>
 <p class="note">Advertising is currently disabled. The website retains its AdSense ownership verification tag and ads.txt file. The tag does not load ads or show that Google has approved the website. Ads on content pages will run only after the site is approved and delivery settings and applicable privacy consent measures are in place.</p>
 <p>If Google AdSense is enabled, Google and participating providers may use advertising cookies to select ads based on visits to this site and other websites. Ad requests may also involve browser or device information, web beacons, IP addresses, and other identifiers for delivery, measurement, or abuse prevention. See <a href="https://policies.google.com/technologies/partner-sites?hl=en" rel="noopener noreferrer" target="_blank">How Google uses information from partner sites</a>。</p>
 <ul>
 <li>Visit <a href="https://www.google.com/settings/ads/" rel="noopener noreferrer" target="_blank">Google Ads Settings</a> to manage or disable personalized ads.</li>
 <li>If other participating providers offer an opt-out, use the <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">third-party personalized ad choices tool</a> to manage it. Availability depends on the provider and browser.</li>
-<li>Your browser also offers cookie controls. Turning off personalization may not remove all ads or automatically erase existing service records.</li>
+<li>You can also manage cookies in your browser. Turning off personalization may still leave some ads visible. It does not automatically erase existing service records.</li>
 </ul>
 <p>This policy does not replace a consent management mechanism. Before delivering personalized advertising to visitors in the European Economic Area, the United Kingdom, or Switzerland, we must implement the certified CMP required by Google and applicable consent settings. This policy does not count as visitor consent. No other advertising providers were enabled in this policy update.</p>
 <p class="note">We do not sell LINE group conversations to advertisers or make private translation content publicly available to third-party advertisers.</p>
 <h2>6. Third-party services</h2>
 <p>WanyuTong may use LINE, DeepL, OpenAI, Anthropic, Google, GitHub Pages, Render, ECPay, and other cloud or payment services. Each provider has its own privacy policy and data processing rules. Users should also read their official information.</p>
 <h2>7. Data retention and deletion</h2>
-<p>For recent translation history, we currently retain the latest 100 entries per source for lookup. Each lookup displays 20 entries by default. These are different limits and do not establish a universal retention period. Payment, support, and security audit records are handled separately according to their necessary purposes.</p>
-<p>The system may retain recent translation, usage, and payment records for history lookup, usage statistics, debugging, customer support, accounting, and legal compliance. To access, correct, or delete data, contact us through the <a class="support-form-link" href="https://forms.gle/rKatiHrCmh5wpCov8" rel="noopener" target="_blank">Google support form</a> or email us at wanyutong29@gmail.com. Records required for legal, accounting, audit, or security purposes may not be deleted immediately.</p>
+<p>We currently keep the latest 100 translations per source for lookup. A search displays 20 entries by default. These numbers do not set a retention period for all data. We handle payment, support and security audit records separately according to the purposes for which they are needed.</p>
+<p>The system may retain recent translation, usage, and payment records for history lookup, usage statistics, debugging, customer support, accounting, and legal compliance. To access, correct, or delete data, contact us through the <a class="support-form-link" href="https://forms.gle/rKatiHrCmh5wpCov8" rel="noopener" target="_blank">Support form on Google Forms</a> or email us at wanyutong29@gmail.com. Records required for legal, accounting, audit, or security purposes may not be deleted immediately.</p>
 <h2>8. Children and sensitive data</h2>
 <p>This service is intended primarily for employers, managers, and work teams rather than children. Do not send sensitive data that is not needed, such as entire identity documents, medical diagnoses, bank account numbers, passwords, or full confidential contracts.</p>
 <h2>9. Policy updates</h2>
 <p>We may update this policy as features, regulations, advertising services, or third-party services change. Where possible, we will announce significant changes on our website or through the LINE Bot.</p>
 </main>
 <footer>
-<div>© 2026 <span data-en="WanyuTong" data-zh="萬語通">萬語通</span> · <a class="support-form-link" href="https://forms.gle/rKatiHrCmh5wpCov8" rel="noopener" target="_blank"><span data-en="GOOGLE Support Form" data-zh="GOOGLE 客服表單">Google support form</span></a> · Email: wanyutong29@gmail.com</div>
+<div>© 2026 <span data-en="WanyuTong" data-zh="萬語通">萬語通</span> · <a class="support-form-link" href="https://forms.gle/rKatiHrCmh5wpCov8" rel="noopener" target="_blank"><span data-en="GOOGLE Support Form" data-zh="GOOGLE 客服表單">Support form on Google Forms</span></a> · Email: wanyutong29@gmail.com</div>
 <div class="footer-links">
 <a href="/en/">Official website</a>
 <a href="/en/blog.html">Blog</a>

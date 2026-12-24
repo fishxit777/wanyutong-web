@@ -183,7 +183,7 @@ def apply_browser_policy(page: str) -> str:
             raise ValueError('Document policy must disable base elements and plugins')
         if allowed.get('form-action') not in (["'none'"], ["'self'"]):
             raise ValueError('Document policy must restrict native form submissions')
-    else:
+    if not policies or content == BROWSER_POLICY:
         policy = f'<meta http-equiv="Content-Security-Policy" content="{BROWSER_POLICY}">'
     newline = '\r\n' if '\r\n' in page else '\n'
     referrer = '<meta name="referrer" content="strict-origin">'
@@ -541,6 +541,36 @@ SUBPAGE_TITLES = {
 }
 
 
+def finish_locale_copy(page: str, filename: str, locale: str) -> str:
+    """Keep inline links legible and use the visible FAQ as the answer source."""
+    if locale in ('en', 'id'):
+        # A word may end before a link in Chinese without any separating space.
+        protected = '|'.join(fr'<{tag}\b[^>]*>.*?</{tag}>' for tag in
+                             ('script', 'style', 'pre', 'code', 'svg', 'textarea'))
+        parts = re.split(f'({protected}|<!--.*?-->)', page, flags=re.I | re.S)
+        for i in range(0, len(parts), 2):
+            parts[i] = re.sub(r'(?<=[A-Za-z0-9,;:!?])(?=<(?:a|strong|em|b)\b[^>]*>[A-Za-z0-9@])', ' ', parts[i])
+            parts[i] = re.sub(r'(</(?:a|strong|em|b)>)(?=[A-Za-z0-9@])', r'\1 ', parts[i])
+            parts[i] = re.sub(r'(</(?:a|strong|em|b)>)(?=<(?:a|strong|em|b)\b[^>]*>[A-Za-z0-9@])', r'\1 ', parts[i])
+        page = ''.join(parts)
+    if filename == 'faq.html':
+        soup = BeautifulSoup(page, 'html.parser')
+        for tag in soup.select('script[type="application/ld+json"]'):
+            original = str(tag.string)
+            data = json.loads(original)
+            if data.get('@type') != 'FAQPage':
+                continue
+            for item in data['mainEntity']:
+                matches = [q for q in soup.select('.faq-q-text') if normalize(q.get_text()) == normalize(item['name'])]
+                if len(matches) != 1:
+                    raise ValueError(f'{locale}: cannot identify a unique FAQ question')
+                answer = matches[0].find_parent(class_='faq-item').select_one('.faq-a-inner')
+                item['acceptedAnswer']['text'] = normalize(answer.get_text(' ', strip=True))
+            revised = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+            page = page.replace(original, revised, 1)
+    return page
+
+
 def render_page(source: Path, filename: str, locale: str, pages: set[str],
                 translations: dict[str, str], assets: dict[str, str]) -> str:
     if locale == 'zh':
@@ -568,7 +598,7 @@ def render_page(source: Path, filename: str, locale: str, pages: set[str],
     rewrite_structured_data(structures, locale, pages)
     add_language_control(soup, filename, locale)
     add_locale_metadata(soup, filename, locale, assets)
-    return soup.decode(formatter='minimal')
+    return finish_locale_copy(soup.decode(formatter='minimal'), filename, locale)
 
 
 def dictionary_from(path: Path) -> dict[str, str]:

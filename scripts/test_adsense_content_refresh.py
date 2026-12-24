@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 UPDATE = "2026-11-10"
+GUIDE_REVISION = "2026-12-25"
 MERGED = "blog-image-ocr-checklist.html"
 DESTINATION = "blog-image-ocr-translation.html"
 GUIDES = (
@@ -103,8 +104,25 @@ class ContentRefreshTests(unittest.TestCase):
                 blocks = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', source, re.S)
                 articles = [json.loads(block) for block in blocks if json.loads(block).get("@type") == "Article"]
                 self.assertEqual(1, len(articles))
-                expected_update = "2026-11-18" if name == "blog-free-paid-plans.html" else UPDATE
+                expected_update = GUIDE_REVISION if name in GUIDES else UPDATE
                 self.assertEqual(expected_update, articles[0]["dateModified"])
+
+    def test_practice_in_all_guide_translations(self):
+        for folder in ("", "zh-cn", "en", "id", "ko", "ja"):
+            prompts = set()
+            for guide in GUIDES + SCENARIO_GUIDES:
+                with self.subTest(locale=folder, guide=guide):
+                    page = self.read((folder + "/" if folder else "") + guide)
+                    self.assertEqual(1, page.count('id="practice-check"'))
+                    self.assertEqual(1, page.count('href="#practice-check"'))
+                    part = page.split('id="practice-check"', 1)[1].split("</section>", 1)[0]
+                    prompts.add(re.search(r"<p>(.+?)</p>", part).group(1))
+                    self.assertRegex(part, r"<details><summary>[^<]+</summary><p>[^<]+</p></details>")
+                    self.assertNotRegex(part, r"<(?:script|form|iframe|input)\b")
+                    self.assertIn('datetime="' + GUIDE_REVISION + '"', page)
+                    self.assertRegex(page, r'"dateModified"\s*:\s*"' + GUIDE_REVISION + '"')
+                    self.assertNotIn("A0 3", page)
+            self.assertEqual(13, len(prompts))
 
     def test_ocr_checklist_is_consolidated_and_has_no_ads(self):
         source = self.read(MERGED)
@@ -128,14 +146,14 @@ class ContentRefreshTests(unittest.TestCase):
         urls = {node.find("s:loc", ns).text: node.find("s:lastmod", ns).text for node in sitemap}
         self.assertNotIn("https://wanyutong.tw/" + MERGED, urls)
         for name in GUIDES + ("editorial.html", "terms.html"):
-            expected_update = "2026-11-18" if name == "blog-free-paid-plans.html" else UPDATE
+            expected_update = GUIDE_REVISION if name in GUIDES else UPDATE
             self.assertEqual(expected_update, urls["https://wanyutong.tw/" + name], name)
             if name in GUIDES:
                 blocks = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', self.read(name), re.S)
                 self.assertEqual([expected_update], [json.loads(b)["dateModified"] for b in blocks
                                                     if json.loads(b).get("@type") == "Article"], name)
         for name in SCENARIO_GUIDES + ("blog.html", "join.html"):
-            self.assertEqual("2026-11-19", urls["https://wanyutong.tw/" + name], name)
+            self.assertEqual("2026-11-19" if name == "join.html" else GUIDE_REVISION, urls["https://wanyutong.tw/" + name], name)
         for name in ("pricing.html", "faq.html"):
             self.assertEqual("2026-11-18", urls["https://wanyutong.tw/" + name], name)
         worker = self.read("sw.js")

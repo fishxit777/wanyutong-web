@@ -345,3 +345,22 @@ html.dark .warning { background: #2a2111; }
   .article-lang-switch button,
   .article-theme-switch { min-width: 30px; min-height: 30px; padding: 4px 6px; }
 }
+
+/* Worked examples remain usable without scripts or network access. */
+.guide-body .guide-exercise {
+  border-radius: 0 14px 14px 0;
+  padding: clamp(16px, 3vw, 26px);
+  overflow-wrap: anywhere;
+}
+.guide-exercise h2 { margin: 0 0 10px; font-size: 1.2rem; color: var(--teal); }
+.guide-exercise > p { font-weight: 600; margin-bottom: 12px; }
+.guide-exercise summary {
+  border-top: 1px solid var(--line);
+  padding: 12px 0 6px;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 800;
+}
+.guide-exercise summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.guide-exercise details p { margin: 8px 0 0; }

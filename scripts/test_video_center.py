@@ -31,7 +31,12 @@ class CatalogueTests(unittest.TestCase):
                                  "https://wanyutong.tw/" + folder + "videos.html")
                 self.assertEqual({a["href"] for a in hub.select(".wyt-language-options a")}, destinations)
                 self.assertEqual(hub.select_one(".wyt-language-options a[aria-current]")["lang"], lang)
-                self.assertFalse(hub.select("video,iframe,.adsbygoogle,script[src*='ads'],script[src*='analytics']"))
+                self.assertFalse(hub.select("video,iframe,.adsbygoogle,script[src*='ads']"))
+                tracker, = hub.select("script[src*='analytics']")
+                self.assertEqual(tracker['src'], ('/' if folder else '') + 'assets/wanyutong-analytics.js?v=20261226-media-v3')
+                self.assertTrue(tracker.has_attr("defer"))
+                footer = {el["href"].lstrip("/") for el in hub.select("footer a[href]")}
+                self.assertLessEqual({folder + "pricing.html", folder + "join.html"}, footer)
                 for el in hub.select("[src],link[rel=stylesheet]"):
                     path = urlsplit(el.get("src") or el["href"])
                     self.assertFalse(path.netloc)

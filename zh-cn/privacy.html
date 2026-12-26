@@ -22,7 +22,7 @@
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#080b10,#101620 55%,#09120f);color:var(--text);font-family:"Noto Sans TC",sans-serif;line-height:1.8}a{color:inherit}.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px clamp(18px,5vw,72px);background:rgba(8,11,16,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;letter-spacing:.02em}.brand-logo{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:0 0 42px;border:2px solid rgba(255,255,255,.14);box-shadow:0 0 0 1px rgba(255,115,30,.35),0 0 22px rgba(255,115,30,.22),0 0 28px rgba(6,199,85,.14)}.nav{display:flex;gap:18px;flex-wrap:wrap;font-family:"DM Mono",monospace;font-size:13px}.nav a{text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--line)}main{max-width:920px;margin:0 auto;padding:72px clamp(18px,4vw,40px) 88px}.eyebrow{font-family:"DM Mono",monospace;color:var(--line);font-size:13px;margin-bottom:10px}h1{font-size:clamp(34px,6vw,64px);line-height:1.08;margin:0 0 18px}h2{font-size:24px;margin:42px 0 12px;color:#fff}p,li{color:var(--muted)}.panel{border:1px solid var(--border);background:rgba(255,255,255,.045);padding:28px;border-radius:8px}.note{border-left:4px solid var(--cyan);padding:12px 16px;background:rgba(0,212,255,.08);color:#cfefff}.meta{font-family:"DM Mono",monospace;color:#789;font-size:13px;margin-top:24px}footer{border-top:1px solid var(--border);padding:28px clamp(18px,5vw,72px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}.footer-links{display:flex;gap:16px;flex-wrap:wrap}footer a{text-decoration:none;color:var(--muted)}footer a:hover{color:var(--line)}@media(max-width:720px){.topbar{align-items:flex-start;flex-direction:column}.brand-logo{width:36px;height:36px;flex-basis:36px}.nav{gap:12px}main{padding-top:48px}.panel{padding:20px}}
 </style>
 <link href="/assets/wanyutong-readable.css" rel="stylesheet"/>
-<script defer="" src="/assets/wanyutong-analytics.js?v=20261226-guides"></script>
+<script defer="" src="/assets/wanyutong-analytics.js?v=20261226-media-v3"></script>
 <link href="https://wanyutong.tw/zh-cn/privacy.html" rel="canonical"/><link href="https://wanyutong.tw/privacy.html" hreflang="zh-Hant" rel="alternate"/><link href="https://wanyutong.tw/zh-cn/privacy.html" hreflang="zh-Hans" rel="alternate"/><link href="https://wanyutong.tw/en/privacy.html" hreflang="en" rel="alternate"/><link href="https://wanyutong.tw/ja/privacy.html" hreflang="ja" rel="alternate"/><link href="https://wanyutong.tw/ko/privacy.html" hreflang="ko" rel="alternate"/><link href="https://wanyutong.tw/id/privacy.html" hreflang="id" rel="alternate"/><link href="https://wanyutong.tw/privacy.html" hreflang="x-default" rel="alternate"/><link crossorigin="anonymous" href="/assets/wanyutong-locales.css" integrity="sha384-HUuDwMUyDXP35Q+Loq1B0PqAPRQn5LUZTPyZ/RF2YTu98mebTus5vHFXS98prarr" rel="stylesheet"/><script crossorigin="anonymous" defer="" integrity="sha384-V4DoDhAHZf/3QkpiLy9FxEY13dMMgM4XAtrcg/jZvJVQxDVRQ1y8j0WpN0m4ZWMT" src="/assets/wanyutong-locale-menu.js"></script></head>
 <body>
 <header class="topbar">
@@ -40,12 +40,15 @@
 <h1>隐私权政策</h1>
 <div class="panel">
 <p>万语通 WanyuTong 是放在 LINE 工作群组中的跨语言工作沟通、翻译、摘要与记录工具。本政策说明我们为了提供服务、维护系统安全、处理付款与客服，以及网站广告营利时，可能如何处理资料。</p>
-<p class="meta">最后更新：2026-12-25</p>
+<p class="meta">最后更新：2026-12-26</p>
 </div>
 <h2>1. 我们可能收集的资料</h2>
 <p>为了提供 LINE Bot 与网站服务，我们可能处理 LINE User ID、群组 ID、语言设置、翻译次数、到期状态、付款与开通记录、必要系统记录、错误记录、网站浏览记录与使用者主动提供的客服信息。</p>
 <p>官网自有浏览统计的页面与来源字段仅记录公开页名与来源网域，不保存来源网址的路径或查询参数，也不以私人翻译原文作网站追踪资料。旧版自有流量记录包含浏览器信息、来源 IP 与时间。新版页面浏览与 LINE 点击事件不保存 IP、浏览器信息或访客识别码；这不代表主机与安全防护完全不处理 IP。主机或第三方供应商也可能为建立网络连线、维护安全与提供服务处理相关技术记录。</p>
-<p>官网分别统计公开页面的浏览次数和前往万语通官方 LINE 账号的链接点击次数。浏览器会将事件版本、类型、公开页面名称、可获取的来源网站以及为每次事件单独生成的随机编号发送至万语通部署在 Render 上的统计服务。编号用于避免重复计数。事件字段不包含 LINE 会员 ID、聊天内容或访客识别 Cookie。点击次数不代表已添加好友或独立访客人数。</p>
+<p id="site-analytics"><strong>官网浏览与视频统计</strong></p>
+<p>我们分别统计公开页面的浏览次数和前往万语通官方 LINE 账号的链接点击次数。浏览器会将事件版本、类型、公开页面名称、页面语言以及为每次事件单独生成的随机编号发送至万语通部署在 Render 上的统计服务。只有这两类事件会附上可获取的来源域名。统计服务记录接收时间，随机编号仅用于避免重复计数。</p>
+<p>我们还统计首页视频入口的点击次数，以及从影音教学中心前往方案页或加入页的点击次数。每个视频都有固定编号。我们记录开始播放、实际播放过的片段合计达到视频时长的 25%、50% 或 75% 以及播放至结尾的事件。加载失败时，会区分是视频还是字幕出现错误。重复播放同一片段不会增加播放进度。播放至结尾不代表完整看完。我们会单独记录“完播”，条件是播放到结尾，且扣除重复片段后的实际播放时长至少达到视频总时长的 99%。</p>
+<p>这些统计事件不保存链接路径、查询参数、错误原文、所选字幕语言、IP 地址、浏览器信息、LINE 会员 ID、聊天内容或访客标识符。该项统计不使用识别访客的 Cookie，也不进行跨站跟踪。次数不代表独立访客人数、成功添加好友或完成购买。</p>
 <p><strong>首页 AI 客服</strong></p>
 <p>点击常见问题即可查看答案。自行输入并提交问题时，如果通过网页检查，问题文本、界面语言和上一个主题编号（如有）可能会发送至 Cloudflare Workers，由 AI 协助查找相关解答。服务会使用连接 IP 地址生成每日更换的代码，限制请求频率。请勿输入账号密码、订单或其他个人信息。另行提交 Google 客服表单时，表单内容由 Google 表单处理。</p>
 <p id="website-polls"><strong>功能提案投票与浏览器代码</strong></p>

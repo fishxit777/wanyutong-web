@@ -1,4 +1,5 @@
 """Local disclosure checks, not a certification of legal or AdSense compliance."""
+import json
 import unittest
 from pathlib import Path
 from html.parser import HTMLParser
@@ -58,6 +59,37 @@ class PrivacyDisclosureTests(unittest.TestCase):
             self.assertTrue(term in self.text, "missing analytics scope distinction")
         self.assertFalse("自有瀏覽統計以公開頁名與來源網域為限" in self.text,
                          "must not imply that own analytics excludes technical records")
+
+    def test_video_analytics_disclosed_in_all_six_languages(self):
+        # Check the exact source-to-page mapping, including the three paragraphs
+        # after the section heading. No ad, player or analytics scripts run here.
+        def section(folder):
+            html = (ROOT / folder / "privacy.html").read_text(encoding="utf-8")
+            marker = '<p id="site-analytics">'
+            self.assertEqual(html.count(marker), 1)
+            body = html.split(marker, 1)[1].split("</p>", 4)
+            self.assertEqual(len(body), 5)
+            return ["".join(PrivacyDocument(p).text).strip() for p in body[:4]]
+
+        source = section("")
+        boundaries = {
+            "": ("頁面語言", "固定代號", "字幕", "片尾", "跨站", "購買"),
+            "zh-cn": ("页面语言", "固定编号", "字幕", "结尾", "跨站", "购买"),
+            "en": ("page language", "fixed code", "subtitles", "entire video", "across sites", "purchases"),
+            "id": ("bahasa halaman", "kode tetap", "subtitel", "akhir video", "berbagai situs", "pembelian"),
+            "ja": ("表示言語", "固定のコード", "字幕", "動画全体", "複数のサイト", "購入"),
+            "ko": ("표시 언어", "고정 코드", "자막", "영상 끝", "여러 사이트", "구매"),
+        }
+        for folder, terms in boundaries.items():
+            with self.subTest(folder=folder):
+                copy = section(folder)
+                if folder:
+                    lang = "zh-Hans" if folder == "zh-cn" else folder
+                    path = ROOT / "scripts" / "locale-copy" / (lang + ".json")
+                    translations = json.loads(path.read_text(encoding="utf-8"))
+                    self.assertEqual(copy, [translations[key] for key in source])
+                for token in (*terms, "Render", "LINE", "IP", "25%", "50%", "75%", "99%"):
+                    self.assertTrue(token in " ".join(copy), f"missing disclosure: {token}")
 
 
 if __name__ == "__main__":

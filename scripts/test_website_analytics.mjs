@@ -63,38 +63,58 @@ function harness(options = {}) {
   };
 }
 
-test('public site keeps the existing tracker coverage when publishing the scenario guides', async () => {
-  const untrackedGuides = new Set([
-    'blog-caregiver-line-translation.html',
-    'blog-construction-line-translation.html',
-    'blog-factory-line-translation.html',
-    'blog-foreign-worker-safety-law.html',
-    'blog-restaurant-foreign-worker-translation.html'
-  ]);
-  let tracked = 0;
-  let untracked = 0;
-  for (const name of readdirSync(root).filter(name => name.endsWith('.html'))) {
-    const html = readFileSync(new URL(name, root), 'utf8');
-    const indexable = /<head\b/i.test(html) && !/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
-    if (untrackedGuides.has(name)) {
-      assert.ok(indexable, name);
-      assert.equal(harness({ url: 'https://wanyutong.tw/' + name }).beacons.length, 0, name);
-      untracked++;
+const scenarioGuides = [
+  'blog-caregiver-line-translation', 'blog-construction-line-translation',
+  'blog-factory-line-translation', 'blog-foreign-worker-safety-law',
+  'blog-restaurant-foreign-worker-translation'
+];
+
+test('all 29 public pages load exactly one tracker in each language', async () => {
+  for (const prefix of ['', 'zh-cn/', 'en/', 'ja/', 'ko/', 'id/']) {
+    let tracked = 0;
+    for (const name of readdirSync(new URL(prefix || './', root)).filter(name => name.endsWith('.html'))) {
+      const path = prefix + name;
+      const html = readFileSync(new URL(path, root), 'utf8');
+      const indexable = /<head\b/i.test(html) && !/<meta\b(?=[^>]*name=["']robots["'])(?=[^>]*content=["'][^"']*noindex)/i.test(html);
+      const scripts = html.match(/<script\b[^>]*src="[^"]*wanyutong-analytics\.js[^"]*"[^>]*>/g) || [];
+      assert.equal(scripts.length, indexable ? 1 : 0, path);
+      assert.ok(!html.includes('/track/pixel'), path);
+      if (!indexable) continue;
+      assert.match(scripts[0], /src="\/?assets\/wanyutong-analytics\.js\?v=20261226-guides"/, path);
+      tracked++;
+      const h = harness({ url: 'https://wanyutong.tw/' + path });
+      assert.equal(h.beacons.length, 1, path);
+      const [payload] = await h.payloads();
+      assert.equal(payload.page, name.replace(/\.html$/, ''), path);
+      assert.equal(payload.event_type, 'page_view');
+      assert.match(payload.event_id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
     }
-    const trackable = indexable && !untrackedGuides.has(name);
-    assert.equal((html.match(/src="assets\/wanyutong-analytics\.js\?v=20261220-official-line-id"/g) || []).length, trackable ? 1 : 0, name);
-    assert.ok(!html.includes('/track/pixel'), name);
-    if (!trackable) continue;
-    tracked++;
-    const h = harness({ url: 'https://wanyutong.tw/' + name });
-    assert.equal(h.beacons.length, 1, name);
-    const [payload] = await h.payloads();
-    assert.equal(payload.page, name.replace(/\.html$/, ''), name);
-    assert.equal(payload.event_type, 'page_view');
-    assert.match(payload.event_id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
+    assert.equal(tracked, 29, prefix);
   }
-  assert.equal(tracked, 24);
-  assert.equal(untracked, untrackedGuides.size);
+});
+
+test('scenario guides preserve the existing event shape, host scope and privacy exclusions', async () => {
+  for (const prefix of ['', 'zh-cn/', 'en/', 'ja/', 'ko/', 'id/']) {
+    for (const page of scenarioGuides) {
+      const url = 'https://wanyutong.tw/' + prefix + page + '.html?private=1#fragment';
+      const h = harness({ url, referrer: 'https://example.org/article?private=2#ref' });
+      h.run();
+      h.click();
+      const events = await h.payloads();
+      assert.deepEqual(events.map(e => e.event_type), ['page_view', 'line_click']);
+      for (const event of events) {
+        assert.deepEqual(Object.keys(event).sort(), ['event_id', 'event_type', 'page', 'referrer', 'version']);
+        assert.equal(event.page, page);
+        assert.equal(event.referrer, 'https://example.org');
+        assert.equal(event.version, 2);
+      }
+      for (const options of [{ url, admin: true }, { url, noindex: true }, { url: url.replace('wanyutong.tw', 'example.org') }]) {
+        const excluded = harness(options);
+        excluded.click();
+        assert.equal(excluded.beacons.length + excluded.fetches.length, 0);
+      }
+    }
+  }
 });
 
 test('root, index.html and allowed GitHub Pages root normalize to index', async () => {
@@ -218,7 +238,8 @@ test('UUID fallback is valid and a missing crypto implementation fails without b
 
 test('service worker versions the new script and never adds the tracking API to its cache', () => {
   const sw = readFileSync(new URL('sw.js', root), 'utf8');
-  assert.match(sw, /20261220-official-line-id/);
+  assert.match(sw, /const CACHE_NAME = CACHE_PREFIX \+ '20261226-guides';/);
+  assert.ok(sw.includes("'./assets/wanyutong-analytics.js?v=20261226-guides'"));
   assert.ok(sw.includes("'./assets/wanyutong-analytics.js?v=20261220-official-line-id'"));
   assert.ok(!sw.includes(endpoint));
   assert.match(sw, /request.method === 'GET'/);

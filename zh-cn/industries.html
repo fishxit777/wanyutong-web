@@ -4,6 +4,10 @@
 <meta charset="utf-8"/>
   <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin">
+<link crossorigin="anonymous" href="/assets/wyt-field.css" integrity="sha384-JCabGh07Jr3mCHrs85lq74gp/qDT0DA5cUDim8P6y1/HUuzXe69uzC1UzB7ukL7O" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-i1Qnw4HDjDXmuz2CrSXPed57q4y8HAGAlIIX8vJfN5X+ahnCHJZj5M3D1W2vI9lv" src="/assets/wyt-field.js"></script>
+<link crossorigin="anonymous" href="/assets/wyt-workflow.css" integrity="sha384-tMoYSdy+OCseR8S5365dunsNfnm0dcoZDMObFJ2e6GV1go6SpAWRu3HWL3lBKMhG" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-MtNK8bQDWHkPhiMq8u0TBe+kDH3YqZ3LW50+iVapc3YJNa9paTdOLSrnj8OcEV7i" src="/assets/wyt-workflow.js"></script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="/assets/icons/wanyutong-icon-192.png" rel="icon" type="image/png"/>
 <!-- SEO Meta -->
@@ -1871,7 +1875,7 @@ footer a:hover { color:var(--text); }
 <link href="/assets/icons/wanyutong-icon-180.png" rel="apple-touch-icon"/>
 <script defer="" src="/assets/wanyutong-app.js?v=20261220-official-line-id"></script>
 <link href="/assets/wanyutong-readable.css" rel="stylesheet"/>
-<script defer="" src="/assets/wanyutong-analytics.js?v=20261220-official-line-id"></script>
+<script defer="" src="/assets/wanyutong-analytics.js?v=20261226-guides"></script>
 <style id="wyt-language-layout-fix">nav{justify-content:flex-start!important;gap:clamp(.55rem,1vw,1.25rem)!important;padding:0 clamp(1rem,3vw,3rem)!important}
 .nav-brand,.brand{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;white-space:nowrap!important;letter-spacing:.02em!important;gap:.5rem!important;text-decoration:none!important}
 .brand-logo{width:42px!important;height:42px!important;border-radius:50%!important;object-fit:cover!important;flex:0 0 42px!important;border:2px solid rgba(255,255,255,.14)!important;box-shadow:0 0 0 1px rgba(255,115,30,.35),0 0 22px rgba(255,115,30,.22),0 0 28px rgba(6,199,85,.14)!important}
@@ -1931,10 +1935,10 @@ footer a:hover { color:var(--text); }
 <p class="lead" id="industry-lead">万语通 WanyuTong 优先锁定已经用 LINE 管人的台湾雇主：不是多一个 App，而是把 AI 翻译、摘要、报表与搜寻接到原本的工作群。</p>
 </div>
 <div class="industry-grid">
-<div class="industry-card"><strong id="industry-1-title">工厂与制造业</strong><span id="industry-1-desc">工安通知、机台异常、加班、品质规范与交期确认，最怕消息看过却没真正理解。</span></div>
-<div class="industry-card"><strong id="industry-2-title">工地与工程团队</strong><span id="industry-2-desc">集合时间、安全提醒、材料规格与临时变更，需要双语通知与可回查记录。</span></div>
-<div class="industry-card"><strong id="industry-3-title">看护与家庭照护</strong><span id="industry-3-desc">用药、回诊、作息与临时状况要讲清楚，降低家属与外籍看护之间的误解。</span></div>
-<div class="industry-card"><strong id="industry-4-title">餐饮、农场与排班现场</strong><span id="industry-4-desc">排班、卫生、收货、农务与日常交办重复又琐碎，适合用固定群组流程管理。</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/zh-cn/blog-factory-line-translation.html"><strong id="industry-1-title">工厂与制造业</strong></a><span id="industry-1-desc">工安通知、机台异常、加班、品质规范与交期确认，最怕消息看过却没真正理解。</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/zh-cn/blog-construction-line-translation.html"><strong id="industry-2-title">工地与工程团队</strong></a><span id="industry-2-desc">集合时间、安全提醒、材料规格与临时变更，需要双语通知与可回查记录。</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/zh-cn/blog-caregiver-line-translation.html"><strong id="industry-3-title">看护与家庭照护</strong></a><span id="industry-3-desc">用药、回诊、作息与临时状况要讲清楚，降低家属与外籍看护之间的误解。</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/zh-cn/blog-restaurant-foreign-worker-translation.html"><strong id="industry-4-title">餐饮、农场与排班现场</strong></a><span id="industry-4-desc">排班、卫生、收货、农务与日常交办重复又琐碎，适合用固定群组流程管理。</span></div>
 <div class="search-term-box">
 <div class="search-term-title" id="search-title">常见搜寻词与相关指南</div>
 <div class="search-term-cloud">
@@ -1951,6 +1955,7 @@ footer a:hover { color:var(--text); }
 </div>
 </div>
 </section>
+<div data-wyt-step="guide" hidden="" id="wyt-steps"></div>
 <section id="guides">
 <div style="max-width:1100px;margin:0 auto;">
 <div class="eyebrow" id="guide-eyebrow">// 雇主指南</div>
@@ -2000,6 +2005,7 @@ footer a:hover { color:var(--text); }
 </div>
 </div>
 </section>
+<details class="wyt-film" data-wyt-film="1"><summary><img alt="" height="82" loading="lazy" src="/assets/field-clips/cover1.jpg" width="65"/><span class="wyt-film-name"><small><span>教学短片</span> · <time>00:32</time></small><span>集合地点改了，怎么确认大家都知道？</span></span><span class="wyt-act"><span class="wyt-open">打开短片</span><span class="wyt-close">收起短片</span></span></summary><div class="wyt-film-body"><video aria-label="集合地点改了，怎么确认大家都知道？" controls="" height="1440" playsinline="" poster="/assets/field-clips/cover1.jpg" preload="none" src="/assets/field-clips/film1.mp4" width="900"><track kind="subtitles" label="繁體中文" src="/assets/field-clips/film1.zh-Hant.vtt" srclang="zh-Hant"/><track default="" kind="subtitles" label="简体中文" src="/assets/field-clips/film1.zh-Hans.vtt" srclang="zh-Hans"/><track kind="subtitles" label="English" src="/assets/field-clips/film1.en.vtt" srclang="en"/><track kind="subtitles" label="日本語" src="/assets/field-clips/film1.ja.vtt" srclang="ja"/><track kind="subtitles" label="한국어" src="/assets/field-clips/film1.ko.vtt" srclang="ko"/><track kind="subtitles" label="Bahasa Indonesia" src="/assets/field-clips/film1.id.vtt" srclang="id"/></video><div><p>台湾普通话旁白与繁中画面，可从播放器选择六语字幕。片中含情境示意，操作画面依标注区分电脑版实录和示意。</p><a href="/assets/field-clips/guide2.png" rel="noopener noreferrer" target="_blank">延伸图解（繁体中文）</a></div></div></details>
 <footer>
 <div>© 2026 万语通 · <a class="support-form-link" href="https://forms.gle/rKatiHrCmh5wpCov8" rel="noopener" target="_blank">GOOGLE 客服表单</a> · Email：wanyutong29@gmail.com</div>
 <div class="footer-links">

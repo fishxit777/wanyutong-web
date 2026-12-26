@@ -4,6 +4,10 @@
 <meta charset="utf-8"/>
   <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin">
+<link crossorigin="anonymous" href="/assets/wyt-field.css" integrity="sha384-JCabGh07Jr3mCHrs85lq74gp/qDT0DA5cUDim8P6y1/HUuzXe69uzC1UzB7ukL7O" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-i1Qnw4HDjDXmuz2CrSXPed57q4y8HAGAlIIX8vJfN5X+ahnCHJZj5M3D1W2vI9lv" src="/assets/wyt-field.js"></script>
+<link crossorigin="anonymous" href="/assets/wyt-workflow.css" integrity="sha384-tMoYSdy+OCseR8S5365dunsNfnm0dcoZDMObFJ2e6GV1go6SpAWRu3HWL3lBKMhG" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-MtNK8bQDWHkPhiMq8u0TBe+kDH3YqZ3LW50+iVapc3YJNa9paTdOLSrnj8OcEV7i" src="/assets/wyt-workflow.js"></script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="/assets/icons/wanyutong-icon-192.png" rel="icon" type="image/png"/>
 <!-- SEO Meta -->
@@ -1871,7 +1875,7 @@ footer a:hover { color:var(--text); }
 <link href="/assets/icons/wanyutong-icon-180.png" rel="apple-touch-icon"/>
 <script defer="" src="/assets/wanyutong-app.js?v=20261220-official-line-id"></script>
 <link href="/assets/wanyutong-readable.css" rel="stylesheet"/>
-<script defer="" src="/assets/wanyutong-analytics.js?v=20261220-official-line-id"></script>
+<script defer="" src="/assets/wanyutong-analytics.js?v=20261226-guides"></script>
 <style id="wyt-language-layout-fix">nav{justify-content:flex-start!important;gap:clamp(.55rem,1vw,1.25rem)!important;padding:0 clamp(1rem,3vw,3rem)!important}
 .nav-brand,.brand{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;white-space:nowrap!important;letter-spacing:.02em!important;gap:.5rem!important;text-decoration:none!important}
 .brand-logo{width:42px!important;height:42px!important;border-radius:50%!important;object-fit:cover!important;flex:0 0 42px!important;border:2px solid rgba(255,255,255,.14)!important;box-shadow:0 0 0 1px rgba(255,115,30,.35),0 0 22px rgba(255,115,30,.22),0 0 28px rgba(6,199,85,.14)!important}
@@ -1931,10 +1935,10 @@ footer a:hover { color:var(--text); }
 <p class="lead" id="industry-lead">WanyuTong은 기존 LINE 그룹으로 직원을 관리하는 대만 고용주를 위해 설계했습니다. 앱을 추가하지 않고 쓰던 그룹에서 AI 번역, 요약, 보고서와 검색을 이용하세요.</p>
 </div>
 <div class="industry-grid">
-<div class="industry-card"><strong id="industry-1-title">공장 및 제조</strong><span id="industry-1-desc">안전 공지, 기계 이상, 초과 근무, 품질 기준과 납기 확인은 읽기만 하고 이해하지 못하면 문제가 생기기 쉽습니다.</span></div>
-<div class="industry-card"><strong id="industry-2-title">건설 및 엔지니어링 팀</strong><span id="industry-2-desc">집합 시각, 안전 안내, 자재 규격과 갑작스러운 변경 사항은 두 언어로 공지하고 나중에 확인할 기록을 남겨야 합니다.</span></div>
-<div class="industry-card"><strong id="industry-3-title">간병 및 재가 돌봄</strong><span id="industry-3-desc">복약, 재진, 생활 일정과 돌발 상황을 명확히 전달해 가족과 외국인 돌봄 제공자 사이의 오해를 줄이세요.</span></div>
-<div class="industry-card"><strong id="industry-4-title">음식점, 농장과 교대 근무 현장</strong><span id="industry-4-desc">근무표, 위생, 입고, 농작업과 일상 업무처럼 반복적이고 세세한 일은 그룹에서 정해진 방식으로 관리하기 좋습니다.</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/ko/blog-factory-line-translation.html"><strong id="industry-1-title">공장 및 제조</strong></a><span id="industry-1-desc">안전 공지, 기계 이상, 초과 근무, 품질 기준과 납기 확인은 읽기만 하고 이해하지 못하면 문제가 생기기 쉽습니다.</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/ko/blog-construction-line-translation.html"><strong id="industry-2-title">건설 및 엔지니어링 팀</strong></a><span id="industry-2-desc">집합 시각, 안전 안내, 자재 규격과 갑작스러운 변경 사항은 두 언어로 공지하고 나중에 확인할 기록을 남겨야 합니다.</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/ko/blog-caregiver-line-translation.html"><strong id="industry-3-title">간병 및 재가 돌봄</strong></a><span id="industry-3-desc">복약, 재진, 생활 일정과 돌발 상황을 명확히 전달해 가족과 외국인 돌봄 제공자 사이의 오해를 줄이세요.</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/ko/blog-restaurant-foreign-worker-translation.html"><strong id="industry-4-title">음식점, 농장과 교대 근무 현장</strong></a><span id="industry-4-desc">근무표, 위생, 입고, 농작업과 일상 업무처럼 반복적이고 세세한 일은 그룹에서 정해진 방식으로 관리하기 좋습니다.</span></div>
 <div class="search-term-box">
 <div class="search-term-title" id="search-title">일반적인 검색어 및 관련 가이드</div>
 <div class="search-term-cloud">
@@ -1951,6 +1955,7 @@ footer a:hover { color:var(--text); }
 </div>
 </div>
 </section>
+<div data-wyt-step="guide" hidden="" id="wyt-steps"></div>
 <section id="guides">
 <div style="max-width:1100px;margin:0 auto;">
 <div class="eyebrow" id="guide-eyebrow">// 고용주 가이드</div>
@@ -2000,6 +2005,7 @@ footer a:hover { color:var(--text); }
 </div>
 </div>
 </section>
+<details class="wyt-film" data-wyt-film="1"><summary><img alt="" height="82" loading="lazy" src="/assets/field-clips/cover1.jpg" width="65"/><span class="wyt-film-name"><small><span>짧은 사용 안내</span> · <time>00:32</time></small><span>집합 장소 변경을 모두 확인했을까요?</span></span><span class="wyt-act"><span class="wyt-open">동영상 열기</span><span class="wyt-close">동영상 접기</span></span></summary><div class="wyt-film-body"><video aria-label="집합 장소 변경을 모두 확인했을까요?" controls="" height="1440" playsinline="" poster="/assets/field-clips/cover1.jpg" preload="none" src="/assets/field-clips/film1.mp4" width="900"><track kind="subtitles" label="繁體中文" src="/assets/field-clips/film1.zh-Hant.vtt" srclang="zh-Hant"/><track kind="subtitles" label="简体中文" src="/assets/field-clips/film1.zh-Hans.vtt" srclang="zh-Hans"/><track kind="subtitles" label="English" src="/assets/field-clips/film1.en.vtt" srclang="en"/><track kind="subtitles" label="日本語" src="/assets/field-clips/film1.ja.vtt" srclang="ja"/><track default="" kind="subtitles" label="한국어" src="/assets/field-clips/film1.ko.vtt" srclang="ko"/><track kind="subtitles" label="Bahasa Indonesia" src="/assets/field-clips/film1.id.vtt" srclang="id"/></video><div><p>대만 중국어 음성과 번체자 화면입니다. 플레이어에서 자막 6개 언어 중 하나를 선택하세요. 예시 장면과 PC 화면 녹화는 영상에 구분해 표시했습니다.</p><a href="/assets/field-clips/guide2.png" rel="noopener noreferrer" target="_blank">그림 안내 보기(중국어 번체)</a></div></div></details>
 <footer>
 <div>© 2026 WanyuTong · <a class="support-form-link" href="https://forms.gle/rKatiHrCmh5wpCov8" rel="noopener" target="_blank">Google 고객지원 양식</a> · Email：wanyutong29@gmail.com</div>
 <div class="footer-links">

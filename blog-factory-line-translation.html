@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin">
+<link rel="stylesheet" href="assets/wyt-field.css" integrity="sha384-JCabGh07Jr3mCHrs85lq74gp/qDT0DA5cUDim8P6y1/HUuzXe69uzC1UzB7ukL7O" crossorigin="anonymous">
+<script src="assets/wanyutong-analytics.js?v=20261226-guides" defer></script>
+<script defer src="assets/wyt-field.js" integrity="sha384-i1Qnw4HDjDXmuz2CrSXPed57q4y8HAGAlIIX8vJfN5X+ahnCHJZj5M3D1W2vI9lv" crossorigin="anonymous"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>工廠交接怎麼翻：工單、物料與異常確認｜萬語通</title>
   <meta name="description" content="給產線班長與交接人員的多語工廠交接指南。用工單、料號、數量單位與待確認欄位交班，分流物料差異、品質異常和設備安全事件。">
@@ -13,10 +16,10 @@
   <meta property="og:title" content="工廠交接怎麼翻：工單、物料與異常確認">
   <meta property="og:description" content="給產線班長與交接人員的多語工廠交接指南。用工單、料號、數量單位與待確認欄位交班，分流物料差異、品質異常和設備安全事件。">
   <meta property="og:url" content="https://wanyutong.tw/blog-factory-line-translation.html">
-  <meta property="og:image" content="https://wanyutong.tw/assets/guides/group-confirmation.jpg">
+  <meta property="og:image" content="https://wanyutong.tw/assets/guide-art/factory-line-translation.jpg">
   <link rel="icon" type="image/png" href="assets/icons/wanyutong-icon-192.png">
   <link rel="stylesheet" href="assets/wanyutong-guide.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工廠交接怎麼翻：工單、物料與異常確認","description":"給產線班長與交接人員的多語工廠交接指南。用工單、料號、數量單位與待確認欄位交班，分流物料差異、品質異常和設備安全事件。","datePublished":"2026-11-19","dateModified":"2026-12-25","author":{"@type":"Organization","name":"萬語通團隊"},"publisher":{"@type":"Organization","name":"萬語通","logo":{"@type":"ImageObject","url":"https://wanyutong.tw/assets/wanyutong-logo.jpg"}},"image":"https://wanyutong.tw/assets/guides/group-confirmation.jpg","mainEntityOfPage":"https://wanyutong.tw/blog-factory-line-translation.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工廠交接怎麼翻：工單、物料與異常確認","description":"給產線班長與交接人員的多語工廠交接指南。用工單、料號、數量單位與待確認欄位交班，分流物料差異、品質異常和設備安全事件。","datePublished":"2026-11-19","dateModified":"2026-12-26","author":{"@type":"Organization","name":"萬語通團隊"},"publisher":{"@type":"Organization","name":"萬語通","logo":{"@type":"ImageObject","url":"https://wanyutong.tw/assets/wanyutong-logo.jpg"}},"image":"https://wanyutong.tw/assets/guide-art/factory-line-translation.jpg","mainEntityOfPage":"https://wanyutong.tw/blog-factory-line-translation.html"}</script>
 <link href="https://wanyutong.tw/blog-factory-line-translation.html" hreflang="zh-Hant" rel="alternate"/><link href="https://wanyutong.tw/zh-cn/blog-factory-line-translation.html" hreflang="zh-Hans" rel="alternate"/><link href="https://wanyutong.tw/en/blog-factory-line-translation.html" hreflang="en" rel="alternate"/><link href="https://wanyutong.tw/ja/blog-factory-line-translation.html" hreflang="ja" rel="alternate"/><link href="https://wanyutong.tw/ko/blog-factory-line-translation.html" hreflang="ko" rel="alternate"/><link href="https://wanyutong.tw/id/blog-factory-line-translation.html" hreflang="id" rel="alternate"/><link href="https://wanyutong.tw/blog-factory-line-translation.html" hreflang="x-default" rel="alternate"/><link crossorigin="anonymous" href="/assets/wanyutong-locales.css" integrity="sha384-HUuDwMUyDXP35Q+Loq1B0PqAPRQn5LUZTPyZ/RF2YTu98mebTus5vHFXS98prarr" rel="stylesheet"/><script crossorigin="anonymous" defer="" integrity="sha384-V4DoDhAHZf/3QkpiLy9FxEY13dMMgM4XAtrcg/jZvJVQxDVRQ1y8j0WpN0m4ZWMT" src="/assets/wanyutong-locale-menu.js"></script></head>
 <body>
 <a class="skip-link" href="#article">跳到文章內容</a>
@@ -33,12 +36,9 @@
         <p class="eyebrow">工廠交接</p>
         <h1>工廠交接怎麼翻：工單、物料與異常確認</h1>
         <p class="hero-lead">交接最容易漏掉的是工作對象、未完成的數量，以及誰能解除待確認狀態。先固定工單與料號，再請接班人照著來源重述剩餘數量和下一步。</p>
-        <div class="meta"><span>內容更新 <time datetime="2026-12-25">2026-12-25</time></span><span>適用對象：產線班長、倉管、接班人員</span><span>撰寫：萬語通團隊</span></div>
+        <div class="meta"><span>內容更新 <time datetime="2026-12-26">2026-12-26</time></span><span>適用對象：產線班長、倉管、接班人員</span><span>撰寫：萬語通團隊</span></div>
       </div>
-      <figure class="hero-figure">
-        <img src="assets/guides/group-confirmation.jpg?v=content-sync-20261110" alt="跨語言工作群組中的人工確認流程圖" width="1280" height="720">
-        <figcaption>圖解呈現人工回覆流程，與下文的虛構工單相互獨立。</figcaption>
-      </figure>
+      <figure class="hero-figure wyt-plate"><img src="assets/guide-art/factory-line-translation.svg" alt="點收時分開記錄工單數量和現場數量" width="960" height="540" decoding="async"><figcaption><span>教學插圖</span> · <span>點收時分開記錄工單數量和現場數量</span></figcaption></figure>
     </div>
   </header>
   <div class="article-layout">
@@ -51,6 +51,8 @@
       <a href="#method">範本與使用限制</a>
     </nav>
     <article class="guide-body">
+<div class="wyt-aid" id="field-notes"><strong class="wyt-title">現場速查</strong><p class="wyt-key">差一件就等於遺失嗎？先讓接班人知道去哪裡再數一次。覆核前保留兩個數字，原因留待確認。</p><div class="wyt-label">範例訊息，請按實際情況修改</div><div class="wyt-sample"><p class="wyt-text" dir="auto">WO-017，批號 L-03。單上待點收 12 件，B-02 實點 11 件，差 1 件。原因待查，請班長到 B-02 複核並回報件數。</p><button class="wyt-copy" hidden type="button" aria-live="polite"><span>複製這段</span><span hidden>已複製</span><span hidden>已選取，請手動複製</span></button></div><fieldset><legend>試著核對三件事</legend><div class="wyt-ticks"><label><input type="checkbox" autocomplete="off"><span>單上 12 件</span></label><label><input type="checkbox" autocomplete="off"><span>實點 11 件</span></label><label><input type="checkbox" autocomplete="off"><span>班長複核</span></label></div></fieldset></div>
+
       <section id="fields">
         <h2>一張交接單，必須能找回原工單</h2>
         <p>班長從當班的工單或點料表擷取交接欄位。一則訊息處理一個工單，另列已完成、待處理和待判定的數量。相同料號的不同批次要分開記，料號、批號與工單號保持原樣。遇到「兩箱」等單位，應照實際標籤寫明每箱數量，不能用常見包裝量猜測。</p>
@@ -120,7 +122,8 @@
           <a href="blog.html">回到知識庫</a>
         </div>
       </section>
-    </article>
+    <details class="wyt-film" data-wyt-film="4"><summary><img src="assets/field-clips/cover4.jpg" alt="" width="65" height="82" loading="lazy"><span class="wyt-film-name"><small><span>教學短片</span> · <time>00:24</time></small><span>用 AI 祕書整理交班重點</span></span><span class="wyt-act"><span class="wyt-open">開啟短片</span><span class="wyt-close">收合短片</span></span></summary><div class="wyt-film-body"><video playsinline controls preload="none" poster="assets/field-clips/cover4.jpg" aria-label="用 AI 祕書整理交班重點" width="900" height="1440" src="assets/field-clips/film4.mp4"><track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="assets/field-clips/film4.zh-Hant.vtt"><track kind="subtitles" srclang="zh-Hans" label="简体中文" src="assets/field-clips/film4.zh-Hans.vtt"><track kind="subtitles" srclang="en" label="English" src="assets/field-clips/film4.en.vtt"><track kind="subtitles" srclang="ja" label="日本語" src="assets/field-clips/film4.ja.vtt"><track kind="subtitles" srclang="ko" label="한국어" src="assets/field-clips/film4.ko.vtt"><track kind="subtitles" srclang="id" label="Bahasa Indonesia" src="assets/field-clips/film4.id.vtt"></video><div><p>台灣華語旁白與繁中畫面，可從播放器選擇六語字幕。片中含情境示意，操作畫面依標示區分電腦版實錄和示意。</p><a href="assets/field-clips/guide4.png" target="_blank" rel="noopener noreferrer">延伸圖解（繁體中文）</a></div></div></details>
+</article>
   </div>
 </main>
 <footer class="site-footer">

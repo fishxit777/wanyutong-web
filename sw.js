@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'wanyutong-pwa-';
-const CACHE_NAME = CACHE_PREFIX + '20261220-official-line-id';
+const CACHE_NAME = CACHE_PREFIX + '20261226-guides';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -34,6 +34,7 @@ const CORE_ASSETS = [
   './ads.txt',
   './assets/wanyutong-analytics.js?v=20261110-v2',
   './assets/wanyutong-analytics.js?v=20261220-official-line-id',
+  './assets/wanyutong-analytics.js?v=20261226-guides',
   './assets/wanyutong-app.js',
   './assets/wanyutong-app.js?v=content-sync-20261110',
   './assets/wanyutong-app.js?v=group-scope-20261118',

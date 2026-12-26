@@ -5,6 +5,8 @@
 <meta charset="utf-8"/>
   <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin">
+<link crossorigin="anonymous" href="/assets/wyt-field.css" integrity="sha384-JCabGh07Jr3mCHrs85lq74gp/qDT0DA5cUDim8P6y1/HUuzXe69uzC1UzB7ukL7O" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-i1Qnw4HDjDXmuz2CrSXPed57q4y8HAGAlIIX8vJfN5X+ahnCHJZj5M3D1W2vI9lv" src="/assets/wyt-field.js"></script>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#08130f" name="theme-color"/>
 <title>WanyuTongの初期設定｜LINE Botの追加、言語設定、グループでの確認</title>
@@ -14,15 +16,15 @@
 <meta content="WanyuTongの始め方 LINE Botの追加、言語設定、グループでの確認" property="og:title"/>
 <meta content="友だち追加、設定、テスト、結果の確認の順で進めましょう。" property="og:description"/>
 <meta content="https://wanyutong.tw/ja/blog-line-bot-first-setup.html" property="og:url"/>
-<meta content="https://wanyutong.tw/assets/guides/line-bot-add.jpg?v=content-sync-20261110" property="og:image"/>
+<meta content="https://wanyutong.tw/assets/guide-art/line-bot-first-setup.jpg" property="og:image"/>
 <link href="/manifest.webmanifest" rel="manifest"/>
 <script>(function(){var theme='dark';try{theme=localStorage.getItem('wyt-theme')==='light'?'light':'dark';}catch(e){}document.documentElement.classList.add(theme);}());</script>
 <link href="/assets/wanyutong-guide.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "WanyuTongの始め方 LINE Botの追加、言語設定、グループでの確認", "datePublished": "2026-08-19", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "WanyuTong チーム"}, "publisher": {"@type": "Organization", "name": "萬語通", "logo": {"@type": "ImageObject", "url": "https://wanyutong.tw/assets/wanyutong-logo.jpg"}}, "image": "https://wanyutong.tw/assets/guides/line-bot-add.jpg?v=content-sync-20261110", "mainEntityOfPage": "https://wanyutong.tw/ja/blog-line-bot-first-setup.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "WanyuTongの始め方 LINE Botの追加、言語設定、グループでの確認", "datePublished": "2026-08-19", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "WanyuTong チーム"}, "publisher": {"@type": "Organization", "name": "萬語通", "logo": {"@type": "ImageObject", "url": "https://wanyutong.tw/assets/wanyutong-logo.jpg"}}, "image": "https://wanyutong.tw/assets/guide-art/line-bot-first-setup.jpg", "mainEntityOfPage": "https://wanyutong.tw/ja/blog-line-bot-first-setup.html"}</script>
 <meta content="ca-pub-7533511869819978" name="google-adsense-account"/>
 <script defer="" src="/assets/wanyutong-ads-config.js"></script>
 <script defer="" src="/assets/wanyutong-ads.js"></script>
-<script defer="" src="/assets/wanyutong-analytics.js?v=20261220-official-line-id"></script>
+<script defer="" src="/assets/wanyutong-analytics.js?v=20261226-guides"></script>
 <link href="/assets/wanyutong-complete-guide.css" rel="stylesheet"/>
 <link href="https://wanyutong.tw/ja/blog-line-bot-first-setup.html" rel="canonical"/><link href="https://wanyutong.tw/blog-line-bot-first-setup.html" hreflang="zh-Hant" rel="alternate"/><link href="https://wanyutong.tw/zh-cn/blog-line-bot-first-setup.html" hreflang="zh-Hans" rel="alternate"/><link href="https://wanyutong.tw/en/blog-line-bot-first-setup.html" hreflang="en" rel="alternate"/><link href="https://wanyutong.tw/ja/blog-line-bot-first-setup.html" hreflang="ja" rel="alternate"/><link href="https://wanyutong.tw/ko/blog-line-bot-first-setup.html" hreflang="ko" rel="alternate"/><link href="https://wanyutong.tw/id/blog-line-bot-first-setup.html" hreflang="id" rel="alternate"/><link href="https://wanyutong.tw/blog-line-bot-first-setup.html" hreflang="x-default" rel="alternate"/><link crossorigin="anonymous" href="/assets/wanyutong-locales.css" integrity="sha384-HUuDwMUyDXP35Q+Loq1B0PqAPRQn5LUZTPyZ/RF2YTu98mebTus5vHFXS98prarr" rel="stylesheet"/><script crossorigin="anonymous" defer="" integrity="sha384-V4DoDhAHZf/3QkpiLy9FxEY13dMMgM4XAtrcg/jZvJVQxDVRQ1y8j0WpN0m4ZWMT" src="/assets/wanyutong-locale-menu.js"></script></head>
 <body>
@@ -33,7 +35,7 @@
 </div></header>
 <main id="article">
 <header class="article-hero"><div class="hero-inner">
-<div><p class="eyebrow">初心者向けガイド</p><h1>WanyuTongの始め方 LINE Botを追加してグループで試すまで</h1><p class="hero-lead">初めてWanyuTongを使う管理者向けに、友だち追加、ヘルプの表示、言語設定、グループへの招待、動作確認の順で説明します。</p><div class="meta"><span>記事更新 <time datetime="2026-12-25">2026-12-25</time></span><span>読了の目安 約8分</span><span>対象 個別トークとLINEグループ</span></div>
+<div><p class="eyebrow">初心者向けガイド</p><h1>WanyuTongの始め方 LINE Botを追加してグループで試すまで</h1><p class="hero-lead">初めてWanyuTongを使う管理者向けに、友だち追加、ヘルプの表示、言語設定、グループへの招待、動作確認の順で説明します。</p><div class="meta"><span>記事更新 <time datetime="2026-12-26">2026-12-26</time></span><span>読了の目安 約8分</span><span>対象 個別トークとLINEグループ</span></div>
 <a class="complete-guide-entry complete-guide-entry--article" href="/ja/start.html">
 <span aria-hidden="true" class="complete-guide-thumb"><img alt="" height="720" src="/assets/wanyutong-complete-guide-20261122-poster.jpg" width="1280"/></span>
 <span>
@@ -43,12 +45,14 @@
 <span aria-hidden="true" class="complete-guide-entry-arrow">→</span>
 </a>
 </div>
-<figure class="hero-figure"><img alt="WanyuTongを業務グループに追加し、コマンドや初心者ガイドを使う手順図" height="720" src="/assets/guides/line-bot-add.jpg?v=content-sync-20261110" width="1280"/><figcaption>2026-11-10 更新の手順図です。トークはイメージで、LINEの実際の画面や動画、動作試験の証拠ではありません。まず友だちに追加し、下の手順でグループに招待してください。</figcaption></figure>
+<figure class="hero-figure wyt-plate"><img alt="スマホで15時に東門に集まることを確認" decoding="async" height="540" src="/assets/guide-art/line-bot-first-setup.svg" width="960"/><figcaption><span>説明用イラスト</span> · <span>スマホで15時に東門に集まることを確認</span></figcaption></figure>
 </div></header>
 <div aria-label="広告" class="wyt-ad-slot wyt-ad-article" data-wyt-ad="articleInline" hidden=""></div>
 <div class="article-layout">
 <nav aria-label="記事の目次" class="toc"><strong>目次</strong><a href="#prepare">開始前の準備</a><a href="#steps">5つのステップ</a><a href="#test">テスト文の選び方</a><a href="#practice-check">練習問題</a><a href="#check">設定後の確認</a><a href="#method">検証方法</a><a href="#faq">よくある質問</a></nav>
 <article class="guide-body">
+<div class="wyt-aid" id="field-notes"><strong class="wyt-title">現場メモ</strong><p class="wyt-key">練習用のグループで一文を送ります。相手の言葉で返事をもらい、往復の訳で時刻と門の名前が合うか確認します。</p><div class="wyt-label">例文は状況に合わせて変更してください</div><div class="wyt-sample"><p class="wyt-text" dir="auto">15時に東門で会いましょう。何時にどの門で会うか、普段使っている言葉で返信してください。</p><button aria-live="polite" class="wyt-copy" hidden="" type="button"><span>例文をコピー</span><span hidden="">コピーしました</span><span hidden="">選択しました。手動でコピーしてください。</span></button></div><fieldset><legend>3つの確認ポイント</legend><div class="wyt-ticks"><label><input autocomplete="off" type="checkbox"/><span>練習用グループ</span></label><label><input autocomplete="off" type="checkbox"/><span>15:00</span></label><label><input autocomplete="off" type="checkbox"/><span>東門</span></label></div></fieldset></div>
+
 <p>初期設定では、友だちに追加してもヘルプを見ていない、言語設定後に試していない、グループに招待していきなり重要な情報を送った、といった手順上の問題がよくあります。まず氏名や金額、安全に関する指示を含まない短文で試しましょう。</p>
 <section id="prepare"><h2>事前に用意する3つのこと</h2>
 <ul><li>WanyuTongのLINE公式アカウントを友だちに追加し、次のLINE IDと一致するか確認します。 <code>@wanyutongtw</code>。</li><li>繁体字中国語、インドネシア語、ベトナム語、フィリピン語など、グループで主に使う言語を決めます。</li><li>日常の通知と短い返信を1通ずつ用意します。業務上の安全、医療、決済に関する連絡には、動作を確認してから使います。</li></ul>
@@ -83,6 +87,7 @@
 </section>
 <section><h2>関連記事</h2><div class="related-links"><a href="/ja/blog-language-settings.html">言語の設定と対応36言語</a><a href="/ja/blog-group-translation-checklist.html">多言語LINEグループの導入前チェック</a><a href="/ja/blog-translation-quality-checklist.html">時刻、数量、否定文の翻訳と確認</a><a href="/ja/blog.html">WanyuTong 使い方ガイドに戻る</a></div></section>
 <div class="article-cta"><h2>まず無料版で試してみる</h2><p>無料版では、原文と翻訳先のすべてが中国語・英語・日本語・韓国語のいずれかであれば、1日の利用枠を消費しません。それ以外の言語が1つでも含まれる場合、翻訳先の数にかかわらず原文1件を1件と数えます。1日の上限は50件です。繁体字と簡体字はどちらも中国語として数えますが、設定と表示は別です。個別チャットではユーザー単位、グループでは全員で利用枠を共有します。グループでは、URL、記号、絵文字、数字だけのメッセージは翻訳されず、利用枠も消費しません。本文にURLが含まれる場合は本文のみ翻訳し、URLは再掲しません。利用枠の拡大、音声翻訳、画像OCR、AI要約、日報が必要な場合はグループを有料プランに変更してください。</p><a href="/ja/join.html">LINEでWanyuTongを友だちに追加</a></div>
+<details class="wyt-film" data-wyt-film="2"><summary><img alt="" height="82" loading="lazy" src="/assets/field-clips/cover2.jpg" width="65"/><span class="wyt-film-name"><small><span>ショートガイド</span> · <time>00:33</time></small><span>初めての双方向翻訳設定</span></span><span class="wyt-act"><span class="wyt-open">動画を開く</span><span class="wyt-close">動画を閉じる</span></span></summary><div class="wyt-film-body"><video aria-label="初めての双方向翻訳設定" controls="" height="1440" playsinline="" poster="/assets/field-clips/cover2.jpg" preload="none" src="/assets/field-clips/film2.mp4" width="900"><track kind="subtitles" label="繁體中文" src="/assets/field-clips/film2.zh-Hant.vtt" srclang="zh-Hant"/><track kind="subtitles" label="简体中文" src="/assets/field-clips/film2.zh-Hans.vtt" srclang="zh-Hans"/><track kind="subtitles" label="English" src="/assets/field-clips/film2.en.vtt" srclang="en"/><track default="" kind="subtitles" label="日本語" src="/assets/field-clips/film2.ja.vtt" srclang="ja"/><track kind="subtitles" label="한국어" src="/assets/field-clips/film2.ko.vtt" srclang="ko"/><track kind="subtitles" label="Bahasa Indonesia" src="/assets/field-clips/film2.id.vtt" srclang="id"/></video><div><p>台湾華語の音声と繁体字の映像です。字幕は6言語から選べます。イメージ映像とPC版の実際の操作は画面上の表示で区別しています。</p><a href="/assets/field-clips/guide1.png" rel="noopener noreferrer" target="_blank">図解を見る（繁体字中国語）</a></div></div></details>
 </article>
 </div>
 </main>

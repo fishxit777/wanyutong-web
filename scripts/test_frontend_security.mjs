@@ -90,7 +90,7 @@ test('PWA install caches only existing public files without cookies', async () =
     ['/assets/guides/plan-and-activation.jpg', '?v=content-sync-20261110'],
     ['/assets/guides/secretary-status.jpg', '?v=content-sync-20261110'],
     ['/assets/wanyutong-app.js', ['?v=content-sync-20261110', '?v=group-scope-20261118', '?v=20261220-official-line-id']],
-    ['/assets/wanyutong-analytics.js', ['?v=20261110-v2', '?v=20261220-official-line-id']],
+    ['/assets/wanyutong-analytics.js', ['?v=20261110-v2', '?v=20261220-official-line-id', '?v=20261226-guides']],
     ['/assets/wanyutong-card.js', '?v=20261220-official-line-id'],
     ['/assets/wanyutong-line-qr.png', '?v=20261220-official-line-id'],
   ]);
@@ -116,6 +116,10 @@ test('pricing script revision is available offline without permitting arbitrary 
     assert.equal(await result.response.text(), 'public');
   }
   assert.equal((await h.dispatch('/assets/wanyutong-app.js?v=unknown', { destination: 'script' })).intercepted, false);
+  const guideAnalytics = await h.dispatch('/assets/wanyutong-analytics.js?v=20261226-guides', { destination: 'script' });
+  assert.equal(guideAnalytics.intercepted, true);
+  assert.equal(await guideAnalytics.response.text(), 'public');
+  assert.equal((await h.dispatch('/assets/wanyutong-analytics.js?v=unknown', { destination: 'script' })).intercepted, false);
   for (const script of ['wanyutong-app.js', 'wanyutong-card.js', 'wanyutong-analytics.js']) {
     const result = await h.dispatch('/assets/' + script + '?v=20261220-official-line-id', { destination: 'script' });
     assert.equal(result.intercepted, true, script);
@@ -230,9 +234,9 @@ test('legacy pixels are removed and tracked pages bound request referrers to ori
     if (!html.includes('wanyutong-analytics.js')) continue;
     pages += 1;
     assert.match(html, /<meta name="referrer" content="strict-origin">/, name);
-    assert.equal((html.match(/src="assets\/wanyutong-analytics\.js\?v=20261220-official-line-id"/g) || []).length, 1, name);
+    assert.equal((html.match(/src="assets\/wanyutong-analytics\.js\?v=20261226-guides"/g) || []).length, 1, name);
   }
-  assert.equal(pages, 24);
+  assert.equal(pages, 29);
 });
 
 test('six-language pages apply the document restrictions before external resources', () => {

@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 UPDATE = "2026-11-10"
-GUIDE_REVISION = "2026-12-25"
+GUIDE_REVISION = "2026-12-26"
 MERGED = "blog-image-ocr-checklist.html"
 DESTINATION = "blog-image-ocr-translation.html"
 GUIDES = (

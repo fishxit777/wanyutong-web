@@ -5,6 +5,8 @@
 <meta charset="utf-8"/>
   <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin">
+<link crossorigin="anonymous" href="/assets/wyt-field.css" integrity="sha384-JCabGh07Jr3mCHrs85lq74gp/qDT0DA5cUDim8P6y1/HUuzXe69uzC1UzB7ukL7O" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-i1Qnw4HDjDXmuz2CrSXPed57q4y8HAGAlIIX8vJfN5X+ahnCHJZj5M3D1W2vI9lv" src="/assets/wyt-field.js"></script>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#08130f" name="theme-color"/>
 <title>Panduan WanyuTong | Tambahkan bot LINE, pilih bahasa, dan uji di grup</title>
@@ -14,15 +16,15 @@
 <meta content="Mulai menggunakan WanyuTong di grup LINE" property="og:title"/>
 <meta content="Tambahkan bot, pilih bahasa, coba dua arah, dan periksa hasilnya." property="og:description"/>
 <meta content="https://wanyutong.tw/id/blog-line-bot-first-setup.html" property="og:url"/>
-<meta content="https://wanyutong.tw/assets/guides/line-bot-add.jpg?v=content-sync-20261110" property="og:image"/>
+<meta content="https://wanyutong.tw/assets/guide-art/line-bot-first-setup.jpg" property="og:image"/>
 <link href="/manifest.webmanifest" rel="manifest"/>
 <script>(function(){var theme='dark';try{theme=localStorage.getItem('wyt-theme')==='light'?'light':'dark';}catch(e){}document.documentElement.classList.add(theme);}());</script>
 <link href="/assets/wanyutong-guide.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mulai menggunakan WanyuTong di grup LINE", "datePublished": "2026-08-19", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "WanyuTong TIM"}, "publisher": {"@type": "Organization", "name": "萬語通", "logo": {"@type": "ImageObject", "url": "https://wanyutong.tw/assets/wanyutong-logo.jpg"}}, "image": "https://wanyutong.tw/assets/guides/line-bot-add.jpg?v=content-sync-20261110", "mainEntityOfPage": "https://wanyutong.tw/id/blog-line-bot-first-setup.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mulai menggunakan WanyuTong di grup LINE", "datePublished": "2026-08-19", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "WanyuTong TIM"}, "publisher": {"@type": "Organization", "name": "萬語通", "logo": {"@type": "ImageObject", "url": "https://wanyutong.tw/assets/wanyutong-logo.jpg"}}, "image": "https://wanyutong.tw/assets/guide-art/line-bot-first-setup.jpg", "mainEntityOfPage": "https://wanyutong.tw/id/blog-line-bot-first-setup.html"}</script>
 <meta content="ca-pub-7533511869819978" name="google-adsense-account"/>
 <script defer="" src="/assets/wanyutong-ads-config.js"></script>
 <script defer="" src="/assets/wanyutong-ads.js"></script>
-<script defer="" src="/assets/wanyutong-analytics.js?v=20261220-official-line-id"></script>
+<script defer="" src="/assets/wanyutong-analytics.js?v=20261226-guides"></script>
 <link href="/assets/wanyutong-complete-guide.css" rel="stylesheet"/>
 <link href="https://wanyutong.tw/id/blog-line-bot-first-setup.html" rel="canonical"/><link href="https://wanyutong.tw/blog-line-bot-first-setup.html" hreflang="zh-Hant" rel="alternate"/><link href="https://wanyutong.tw/zh-cn/blog-line-bot-first-setup.html" hreflang="zh-Hans" rel="alternate"/><link href="https://wanyutong.tw/en/blog-line-bot-first-setup.html" hreflang="en" rel="alternate"/><link href="https://wanyutong.tw/ja/blog-line-bot-first-setup.html" hreflang="ja" rel="alternate"/><link href="https://wanyutong.tw/ko/blog-line-bot-first-setup.html" hreflang="ko" rel="alternate"/><link href="https://wanyutong.tw/id/blog-line-bot-first-setup.html" hreflang="id" rel="alternate"/><link href="https://wanyutong.tw/blog-line-bot-first-setup.html" hreflang="x-default" rel="alternate"/><link crossorigin="anonymous" href="/assets/wanyutong-locales.css" integrity="sha384-HUuDwMUyDXP35Q+Loq1B0PqAPRQn5LUZTPyZ/RF2YTu98mebTus5vHFXS98prarr" rel="stylesheet"/><script crossorigin="anonymous" defer="" integrity="sha384-V4DoDhAHZf/3QkpiLy9FxEY13dMMgM4XAtrcg/jZvJVQxDVRQ1y8j0WpN0m4ZWMT" src="/assets/wanyutong-locale-menu.js"></script></head>
 <body>
@@ -33,7 +35,7 @@
 </div></header>
 <main id="article">
 <header class="article-hero"><div class="hero-inner">
-<div><p class="eyebrow">Panduan Pemula</p><h1>Terjemahan pertama Anda dengan WanyuTong di grup LINE</h1><p class="hero-lead">Panduan untuk pengawas dan pengelola grup yang baru menggunakan WanyuTong. Tambahkan bot, periksa perintah, pilih bahasa, undang bot ke grup, lalu coba percakapan singkat.</p><div class="meta"><span>Pembaruan isi <time datetime="2026-12-25">2026-12-25</time></span><span>Waktu baca sekitar 8 menit</span><span>Untuk obrolan pribadi dan grup LINE</span></div>
+<div><p class="eyebrow">Panduan Pemula</p><h1>Terjemahan pertama Anda dengan WanyuTong di grup LINE</h1><p class="hero-lead">Panduan untuk pengawas dan pengelola grup yang baru menggunakan WanyuTong. Tambahkan bot, periksa perintah, pilih bahasa, undang bot ke grup, lalu coba percakapan singkat.</p><div class="meta"><span>Pembaruan isi <time datetime="2026-12-26">2026-12-26</time></span><span>Waktu baca sekitar 8 menit</span><span>Untuk obrolan pribadi dan grup LINE</span></div>
 <a class="complete-guide-entry complete-guide-entry--article" href="/id/start.html">
 <span aria-hidden="true" class="complete-guide-thumb"><img alt="" height="720" src="/assets/wanyutong-complete-guide-20261122-poster.jpg" width="1280"/></span>
 <span>
@@ -43,12 +45,14 @@
 <span aria-hidden="true" class="complete-guide-entry-arrow">→</span>
 </a>
 </div>
-<figure class="hero-figure"><img alt="Diagram cara mengundang WanyuTong ke grup kerja dan membuka panduan pemula" height="720" src="/assets/guides/line-bot-add.jpg?v=content-sync-20261110" width="1280"/><figcaption>Diagram pengaturan diperbarui pada 2026-11-10. Contoh obrolan ini berupa ilustrasi, bukan tangkapan layar LINE, cuplikan video, atau hasil uji. Tambahkan bot sebagai teman sebelum mengundangnya ke grup.</figcaption></figure>
+<figure class="hero-figure wyt-plate"><img alt="Konfirmasi lewat ponsel untuk bertemu pukul 15.00 di gerbang timur" decoding="async" height="540" src="/assets/guide-art/line-bot-first-setup.svg" width="960"/><figcaption><span>Ilustrasi panduan</span> · <span>Konfirmasi lewat ponsel untuk bertemu pukul 15.00 di gerbang timur</span></figcaption></figure>
 </div></header>
 <div aria-label="Iklan" class="wyt-ad-slot wyt-ad-article" data-wyt-ad="articleInline" hidden=""></div>
 <div class="article-layout">
 <nav aria-label="Daftar isi" class="toc"><strong>Isi panduan</strong> <a href="#prepare">Sebelum memulai</a> <a href="#steps">lima langkah</a> <a href="#test">Cara memilih kalimat tes</a> <a href="#practice-check">Coba sendiri</a> <a href="#check">Pemeriksaan akhir</a> <a href="#method">Cara kami memeriksa</a> <a href="#faq">Pertanyaan Umum</a></nav>
 <article class="guide-body">
+<div class="wyt-aid" id="field-notes"><strong class="wyt-title">Catatan lapangan</strong><p class="wyt-key">Coba satu pesan di grup latihan. Minta rekan membalas dalam bahasanya, lalu cocokkan waktu dan gerbang pada kedua terjemahan.</p><div class="wyt-label">Sesuaikan contoh pesan sebelum dikirim</div><div class="wyt-sample"><p class="wyt-text" dir="auto">Kita bertemu pukul 15.00 di gerbang timur. Tolong balas dalam bahasa Anda dengan menyebutkan waktu dan gerbangnya.</p><button aria-live="polite" class="wyt-copy" hidden="" type="button"><span>Salin teks</span><span hidden="">Disalin</span><span hidden="">Teks dipilih. Silakan salin manual.</span></button></div><fieldset><legend>Periksa tiga hal ini</legend><div class="wyt-ticks"><label><input autocomplete="off" type="checkbox"/><span>Grup latihan</span></label><label><input autocomplete="off" type="checkbox"/><span>15:00</span></label><label><input autocomplete="off" type="checkbox"/><span>Gerbang timur</span></label></div></fieldset></div>
+
 <p>Jika pengaturan tidak berhasil, periksa apakah ada langkah yang terlewat. Sudahkah Anda membuka petunjuk setelah menambahkan bot dan mencoba terjemahan dua arah setelah memilih bahasa? Sebelum memberi tugas penting di grup, cobalah pesan singkat tanpa nama, nominal uang, atau instruksi keselamatan.</p>
 <section id="prepare"><h2>Tiga hal yang perlu disiapkan</h2>
 <ul><li>Pastikan Anda menambahkan akun LINE resmi WanyuTong dengan ID LINE <code>@wanyutongtw</code>。</li><li>Catat bahasa yang dibutuhkan grup, misalnya Mandarin Tradisional, Indonesia, Vietnam, atau Filipino.</li><li>Siapkan satu pengumuman rutin dan satu balasan sederhana. Jangan gunakan informasi keselamatan, medis, atau pembayaran saat menguji.</li></ul>
@@ -83,6 +87,7 @@
 </section>
 <section><h2>Bacaan terkait</h2><div class="related-links"><a href="/id/blog-language-settings.html">Pengaturan bahasa dan bahasa yang didukung 36</a> <a href="/id/blog-group-translation-checklist.html">Daftar periksa grup LINE multibahasa</a> <a href="/id/blog-translation-quality-checklist.html">Periksa waktu, jumlah, dan kata penyangkalan</a> <a href="/id/blog.html">Kembali ke pusat panduan WanyuTong</a></div></section>
 <div class="article-cta"><h2>Coba dulu dengan paket gratis</h2><p>Paket gratis: Kuota harian tidak berkurang jika bahasa sumber dan semua bahasa tujuan yang dipilih termasuk dalam empat bahasa berikut, yaitu Mandarin, Inggris, Jepang, dan Korea. Jika ada bahasa lain, setiap pesan asli dihitung satu kali meskipun diterjemahkan ke beberapa bahasa. Batas harian: 50 pesan. Aksara Mandarin tradisional dan sederhana dihitung sebagai satu bahasa, tetapi pengaturan dan tampilannya terpisah. Kuota berlaku per pengguna dalam obrolan pribadi dan dipakai bersama oleh semua anggota dalam satu grup. Di grup, pesan yang hanya berisi tautan, simbol, emoji, atau angka tidak diterjemahkan dan tidak mengurangi kuota. Jika pesan juga berisi teks, bot menerjemahkan teks tanpa mengirim ulang tautan. Tingkatkan grup ke paket berbayar untuk kuota lebih besar, terjemahan suara, OCR gambar, ringkasan AI, dan laporan harian.</p><a href="/id/join.html">Tambahkan WanyuTong di LINE</a></div>
+<details class="wyt-film" data-wyt-film="2"><summary><img alt="" height="82" loading="lazy" src="/assets/field-clips/cover2.jpg" width="65"/><span class="wyt-film-name"><small><span>Video panduan</span> · <time>00:33</time></small><span>Menyiapkan terjemahan dua arah</span></span><span class="wyt-act"><span class="wyt-open">Buka video</span><span class="wyt-close">Tutup video</span></span></summary><div class="wyt-film-body"><video aria-label="Menyiapkan terjemahan dua arah" controls="" height="1440" playsinline="" poster="/assets/field-clips/cover2.jpg" preload="none" src="/assets/field-clips/film2.mp4" width="900"><track kind="subtitles" label="繁體中文" src="/assets/field-clips/film2.zh-Hant.vtt" srclang="zh-Hant"/><track kind="subtitles" label="简体中文" src="/assets/field-clips/film2.zh-Hans.vtt" srclang="zh-Hans"/><track kind="subtitles" label="English" src="/assets/field-clips/film2.en.vtt" srclang="en"/><track kind="subtitles" label="日本語" src="/assets/field-clips/film2.ja.vtt" srclang="ja"/><track kind="subtitles" label="한국어" src="/assets/field-clips/film2.ko.vtt" srclang="ko"/><track default="" kind="subtitles" label="Bahasa Indonesia" src="/assets/field-clips/film2.id.vtt" srclang="id"/></video><div><p>Audio Mandarin Taiwan dengan tampilan aksara Tradisional. Pilih satu dari enam bahasa takarir. Label membedakan ilustrasi dari rekaman layar komputer.</p><a href="/assets/field-clips/guide1.png" rel="noopener noreferrer" target="_blank">Lihat panduan bergambar (Mandarin Tradisional)</a></div></div></details>
 </article>
 </div>
 </main>

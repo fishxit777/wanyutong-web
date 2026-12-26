@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin">
+<link rel="stylesheet" href="assets/wyt-field.css" integrity="sha384-JCabGh07Jr3mCHrs85lq74gp/qDT0DA5cUDim8P6y1/HUuzXe69uzC1UzB7ukL7O" crossorigin="anonymous">
+<script src="assets/wanyutong-analytics.js?v=20261226-guides" defer></script>
+<script defer src="assets/wyt-field.js" integrity="sha384-i1Qnw4HDjDXmuz2CrSXPed57q4y8HAGAlIIX8vJfN5X+ahnCHJZj5M3D1W2vI9lv" crossorigin="anonymous"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>工地多語交辦：作業面、變更通知與到場確認｜萬語通</title>
   <meta name="description" content="工地多語交辦實作指南。用樓層、區域、進場時間和版本通知描述工作面，讓分包帶班確認到場資訊並把現場危險交給正式通報流程。">
@@ -13,10 +16,10 @@
   <meta property="og:title" content="工地多語交辦：作業面、變更通知與到場確認">
   <meta property="og:description" content="工地多語交辦實作指南。用樓層、區域、進場時間和版本通知描述工作面，讓分包帶班確認到場資訊並把現場危險交給正式通報流程。">
   <meta property="og:url" content="https://wanyutong.tw/blog-construction-line-translation.html">
-  <meta property="og:image" content="https://wanyutong.tw/assets/guides/multilingual-reply.jpg">
+  <meta property="og:image" content="https://wanyutong.tw/assets/guide-art/construction-line-translation.jpg">
   <link rel="icon" type="image/png" href="assets/icons/wanyutong-icon-192.png">
   <link rel="stylesheet" href="assets/wanyutong-guide.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工地多語交辦：作業面、變更通知與到場確認","description":"工地多語交辦實作指南。用樓層、區域、進場時間和版本通知描述工作面，讓分包帶班確認到場資訊並把現場危險交給正式通報流程。","datePublished":"2026-11-19","dateModified":"2026-12-25","author":{"@type":"Organization","name":"萬語通團隊"},"publisher":{"@type":"Organization","name":"萬語通","logo":{"@type":"ImageObject","url":"https://wanyutong.tw/assets/wanyutong-logo.jpg"}},"image":"https://wanyutong.tw/assets/guides/multilingual-reply.jpg","mainEntityOfPage":"https://wanyutong.tw/blog-construction-line-translation.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"工地多語交辦：作業面、變更通知與到場確認","description":"工地多語交辦實作指南。用樓層、區域、進場時間和版本通知描述工作面，讓分包帶班確認到場資訊並把現場危險交給正式通報流程。","datePublished":"2026-11-19","dateModified":"2026-12-26","author":{"@type":"Organization","name":"萬語通團隊"},"publisher":{"@type":"Organization","name":"萬語通","logo":{"@type":"ImageObject","url":"https://wanyutong.tw/assets/wanyutong-logo.jpg"}},"image":"https://wanyutong.tw/assets/guide-art/construction-line-translation.jpg","mainEntityOfPage":"https://wanyutong.tw/blog-construction-line-translation.html"}</script>
 <link href="https://wanyutong.tw/blog-construction-line-translation.html" hreflang="zh-Hant" rel="alternate"/><link href="https://wanyutong.tw/zh-cn/blog-construction-line-translation.html" hreflang="zh-Hans" rel="alternate"/><link href="https://wanyutong.tw/en/blog-construction-line-translation.html" hreflang="en" rel="alternate"/><link href="https://wanyutong.tw/ja/blog-construction-line-translation.html" hreflang="ja" rel="alternate"/><link href="https://wanyutong.tw/ko/blog-construction-line-translation.html" hreflang="ko" rel="alternate"/><link href="https://wanyutong.tw/id/blog-construction-line-translation.html" hreflang="id" rel="alternate"/><link href="https://wanyutong.tw/blog-construction-line-translation.html" hreflang="x-default" rel="alternate"/><link crossorigin="anonymous" href="/assets/wanyutong-locales.css" integrity="sha384-HUuDwMUyDXP35Q+Loq1B0PqAPRQn5LUZTPyZ/RF2YTu98mebTus5vHFXS98prarr" rel="stylesheet"/><script crossorigin="anonymous" defer="" integrity="sha384-V4DoDhAHZf/3QkpiLy9FxEY13dMMgM4XAtrcg/jZvJVQxDVRQ1y8j0WpN0m4ZWMT" src="/assets/wanyutong-locale-menu.js"></script></head>
 <body>
 <a class="skip-link" href="#article">跳到文章內容</a>
@@ -33,12 +36,9 @@
         <p class="eyebrow">工地交辦</p>
         <h1>工地多語交辦：作業面、變更通知與到場確認</h1>
         <p class="hero-lead">多工班最常在樓層、進場口和改期通知上讀到不同版本。把作業面寫到可以在圖面定位，給每次變更可辨認的版本，並請各工班領班回報自己會在哪裡、何時到場。</p>
-        <div class="meta"><span>內容更新 <time datetime="2026-12-25">2026-12-25</time></span><span>適用對象：工地領班、分包聯繫窗口</span><span>撰寫：萬語通團隊</span></div>
+        <div class="meta"><span>內容更新 <time datetime="2026-12-26">2026-12-26</time></span><span>適用對象：工地領班、分包聯繫窗口</span><span>撰寫：萬語通團隊</span></div>
       </div>
-      <figure class="hero-figure">
-        <img src="assets/guides/multilingual-reply.jpg?v=content-sync-20261110" alt="多語群組翻譯和語言選擇資訊圖" width="1280" height="720">
-        <figcaption>圖解呈現群組多語訊息的顯示方式。實際進場與現場確認依工地程序安排。</figcaption>
-      </figure>
+      <figure class="hero-figure wyt-plate"><img src="assets/guide-art/construction-line-translation.svg" alt="新版集合通知改用東入口" width="960" height="540" decoding="async"><figcaption><span>教學插圖</span> · <span>新版集合通知改用東入口</span></figcaption></figure>
     </div>
   </header>
   <div class="article-layout">
@@ -51,6 +51,8 @@
       <a href="#method">範本與使用限制</a>
     </nav>
     <article class="guide-body">
+<div class="wyt-aid" id="field-notes"><strong class="wyt-title">現場速查</strong><p class="wyt-key">有人只記得時間改了，還是走到舊入口。更新通知時把時間和入口寫在同一句，並註明哪一版作廢。</p><div class="wyt-label">範例訊息，請按實際情況修改</div><div class="wyt-sample"><p class="wyt-text" dir="auto">B2-017 v2｜B 棟二樓東側 E-02，10:00 在東入口集合。v1 的 09:00 西入口作廢。請領班回覆時間和入口。此通知只用於集合。</p><button class="wyt-copy" hidden type="button" aria-live="polite"><span>複製這段</span><span hidden>已複製</span><span hidden>已選取，請手動複製</span></button></div><fieldset><legend>試著核對三件事</legend><div class="wyt-ticks"><label><input type="checkbox" autocomplete="off"><span>最新版 v2</span></label><label><input type="checkbox" autocomplete="off"><span>10:00</span></label><label><input type="checkbox" autocomplete="off"><span>東入口</span></label></div></fieldset></div>
+
       <section id="location">
         <h2>先把「那一區」寫成找得到的位置</h2>
         <p>同一個工地可能有兩座梯間、多個入口，也可能有三樓和屋突三樓。從已核准的圖面或區域標識抄錄完整位置，至少寫區棟、樓層和區域代號，再標出需要使用的進場口。若暫缺一致標識，先由主責人整理對照，在現場集合時指出位置。</p>

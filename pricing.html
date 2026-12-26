@@ -5,7 +5,12 @@
 <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin">
+<link rel="stylesheet" href="assets/wyt-field.css" integrity="sha384-JCabGh07Jr3mCHrs85lq74gp/qDT0DA5cUDim8P6y1/HUuzXe69uzC1UzB7ukL7O" crossorigin="anonymous">
+<script defer src="assets/wyt-field.js" integrity="sha384-i1Qnw4HDjDXmuz2CrSXPed57q4y8HAGAlIIX8vJfN5X+ahnCHJZj5M3D1W2vI9lv" crossorigin="anonymous"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="/assets/wyt-workflow.css" integrity="sha384-tMoYSdy+OCseR8S5365dunsNfnm0dcoZDMObFJ2e6GV1go6SpAWRu3HWL3lBKMhG" crossorigin="anonymous"/>
+  <script defer src="/assets/wyt-workflow.js" integrity="sha384-MtNK8bQDWHkPhiMq8u0TBe+kDH3YqZ3LW50+iVapc3YJNa9paTdOLSrnj8OcEV7i" crossorigin="anonymous"></script>
 <link rel="icon" type="image/png" href="assets/icons/wanyutong-icon-192.png">
 
 <!-- SEO Meta -->
@@ -1905,7 +1910,7 @@ footer a:hover { color:var(--text); }
   <script src="assets/wanyutong-app.js?v=20261220-official-line-id" defer></script>
 
 <link rel="stylesheet" href="assets/wanyutong-readable.css">
-  <script src="assets/wanyutong-analytics.js?v=20261220-official-line-id" defer></script>
+  <script src="assets/wanyutong-analytics.js?v=20261226-guides" defer></script>
 <link rel="stylesheet" href="assets/wanyutong-home-content.css">
 <link href="https://wanyutong.tw/pricing.html" hreflang="zh-Hant" rel="alternate"/><link href="https://wanyutong.tw/zh-cn/pricing.html" hreflang="zh-Hans" rel="alternate"/><link href="https://wanyutong.tw/en/pricing.html" hreflang="en" rel="alternate"/><link href="https://wanyutong.tw/ja/pricing.html" hreflang="ja" rel="alternate"/><link href="https://wanyutong.tw/ko/pricing.html" hreflang="ko" rel="alternate"/><link href="https://wanyutong.tw/id/pricing.html" hreflang="id" rel="alternate"/><link href="https://wanyutong.tw/pricing.html" hreflang="x-default" rel="alternate"/><link crossorigin="anonymous" href="/assets/wanyutong-locales.css" integrity="sha384-HUuDwMUyDXP35Q+Loq1B0PqAPRQn5LUZTPyZ/RF2YTu98mebTus5vHFXS98prarr" rel="stylesheet"/><script crossorigin="anonymous" defer="" integrity="sha384-V4DoDhAHZf/3QkpiLy9FxEY13dMMgM4XAtrcg/jZvJVQxDVRQ1y8j0WpN0m4ZWMT" src="/assets/wanyutong-locale-menu.js"></script></head>
 <body class="at-hero">
@@ -1952,6 +1957,7 @@ footer a:hover { color:var(--text); }
     <div class="eyebrow">// Pricing</div>
     <h1 class="section-title" id="pricing-title">選擇適合你的方案</h1>
     <p class="lead">免費版：原文與所有指定目標都在中／英／日／韓時不計每日額度；原文或任一指定目標超出四語時，每則原始訊息計 1 則，每日 50 則。付費方案只適用指定 LINE 群組，請在要升級的群組輸入 @方案 取得付款連結。私訊可看方案介紹，付款不會升級私訊或其他群組。</p>
+    <div hidden id="wyt-steps" data-wyt-step="plan"></div>
     <div id="group-purchase-scope" class="known-limit" style="padding:20px;border:2px solid var(--line);border-radius:12px;line-height:1.8;margin:18px 0 24px;color:var(--text)">
       <h2 style="font-size:1.2rem;margin:0 0 8px">付費方案以「群組」為單位</h2>
       <p>私訊可查看方案介紹；要購買，請在想升級的 LINE 群組輸入 <code>@方案</code>，使用該群組產生的付款連結。</p>
@@ -2027,6 +2033,7 @@ footer a:hover { color:var(--text); }
   </div>
 </section>
 
+<details class="wyt-film" data-wyt-film="3"><summary><img src="assets/field-clips/cover3.jpg" alt="" width="65" height="82" loading="lazy"><span class="wyt-film-name"><small><span>教學短片</span> · <time>00:31</time></small><span>升級前後，核對同一個群組</span></span><span class="wyt-act"><span class="wyt-open">開啟短片</span><span class="wyt-close">收合短片</span></span></summary><div class="wyt-film-body"><video playsinline controls preload="none" poster="assets/field-clips/cover3.jpg" aria-label="升級前後，核對同一個群組" width="900" height="1440" src="assets/field-clips/film3.mp4"><track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="assets/field-clips/film3.zh-Hant.vtt"><track kind="subtitles" srclang="zh-Hans" label="简体中文" src="assets/field-clips/film3.zh-Hans.vtt"><track kind="subtitles" srclang="en" label="English" src="assets/field-clips/film3.en.vtt"><track kind="subtitles" srclang="ja" label="日本語" src="assets/field-clips/film3.ja.vtt"><track kind="subtitles" srclang="ko" label="한국어" src="assets/field-clips/film3.ko.vtt"><track kind="subtitles" srclang="id" label="Bahasa Indonesia" src="assets/field-clips/film3.id.vtt"></video><div><p>台灣華語旁白與繁中畫面，可從播放器選擇六語字幕。片中含情境示意，操作畫面依標示區分電腦版實錄和示意。</p><a href="assets/field-clips/guide3.png" target="_blank" rel="noopener noreferrer">延伸圖解（繁體中文）</a></div></div></details>
 <section class="home-content release-guidance"><div class="home-content-band"><div class="home-content-inner"><h2 data-zh="額度與摘要怎麼看" data-en="Quota and summary scope">額度與摘要怎麼看</h2><p data-zh="免費額度只在剩餘 5、3、1、0 則時提醒，可用「用量與到期」查詢；觀看內容換額度已停用。付費摘要先啟用群組紀錄，依回覆列出的實際整理筆數核對，不把摘要範圍當成所有搜尋與匯出的上限。" data-en="Free-quota reminders appear at 5, 3, 1, and 0 credits remaining; use Usage and Expiry to check it. Watching content for extra credits is disabled. Enable group recording for paid summaries and check the actual record count in the reply; this is not a limit on all searches or exports.">免費額度只在剩餘 5、3、1、0 則時提醒，可用「用量與到期」查詢；觀看內容換額度已停用。付費摘要先啟用群組紀錄，依回覆列出的實際整理筆數核對，不把摘要範圍當成所有搜尋與匯出的上限。</p></div></div></section>
 <footer>
   <div>© 2026 <span data-zh="萬語通" data-en="WanyuTong">萬語通</span> · <a class="support-form-link" href="https://forms.gle/rKatiHrCmh5wpCov8" target="_blank" rel="noopener"><span data-zh="GOOGLE 客服表單" data-en="GOOGLE Support Form">GOOGLE 客服表單</span></a> · Email: wanyutong29@gmail.com</div>

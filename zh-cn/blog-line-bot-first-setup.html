@@ -5,6 +5,8 @@
 <meta charset="utf-8"/>
   <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin">
+<link crossorigin="anonymous" href="/assets/wyt-field.css" integrity="sha384-JCabGh07Jr3mCHrs85lq74gp/qDT0DA5cUDim8P6y1/HUuzXe69uzC1UzB7ukL7O" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-i1Qnw4HDjDXmuz2CrSXPed57q4y8HAGAlIIX8vJfN5X+ahnCHJZj5M3D1W2vI9lv" src="/assets/wyt-field.js"></script>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#08130f" name="theme-color"/>
 <title>万语通第一次使用教学｜加入 LINE Bot、设置语言与群组测试</title>
@@ -14,15 +16,15 @@
 <meta content="万语通第一次使用教学：加入 LINE Bot、设置语言与群组测试" property="og:title"/>
 <meta content="不靠猜测，依序完成加入、设置、测试与确认。" property="og:description"/>
 <meta content="https://wanyutong.tw/zh-cn/blog-line-bot-first-setup.html" property="og:url"/>
-<meta content="https://wanyutong.tw/assets/guides/line-bot-add.jpg?v=content-sync-20261110" property="og:image"/>
+<meta content="https://wanyutong.tw/assets/guide-art/line-bot-first-setup.jpg" property="og:image"/>
 <link href="/manifest.webmanifest" rel="manifest"/>
 <script>(function(){var theme='dark';try{theme=localStorage.getItem('wyt-theme')==='light'?'light':'dark';}catch(e){}document.documentElement.classList.add(theme);}());</script>
 <link href="/assets/wanyutong-guide.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "万语通第一次使用教学：加入 LINE Bot、设置语言与群组测试", "datePublished": "2026-08-19", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "万语通团队"}, "publisher": {"@type": "Organization", "name": "萬語通", "logo": {"@type": "ImageObject", "url": "https://wanyutong.tw/assets/wanyutong-logo.jpg"}}, "image": "https://wanyutong.tw/assets/guides/line-bot-add.jpg?v=content-sync-20261110", "mainEntityOfPage": "https://wanyutong.tw/zh-cn/blog-line-bot-first-setup.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "万语通第一次使用教学：加入 LINE Bot、设置语言与群组测试", "datePublished": "2026-08-19", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "万语通团队"}, "publisher": {"@type": "Organization", "name": "萬語通", "logo": {"@type": "ImageObject", "url": "https://wanyutong.tw/assets/wanyutong-logo.jpg"}}, "image": "https://wanyutong.tw/assets/guide-art/line-bot-first-setup.jpg", "mainEntityOfPage": "https://wanyutong.tw/zh-cn/blog-line-bot-first-setup.html"}</script>
 <meta content="ca-pub-7533511869819978" name="google-adsense-account"/>
 <script defer="" src="/assets/wanyutong-ads-config.js"></script>
 <script defer="" src="/assets/wanyutong-ads.js"></script>
-<script defer="" src="/assets/wanyutong-analytics.js?v=20261220-official-line-id"></script>
+<script defer="" src="/assets/wanyutong-analytics.js?v=20261226-guides"></script>
 <link href="/assets/wanyutong-complete-guide.css" rel="stylesheet"/>
 <link href="https://wanyutong.tw/zh-cn/blog-line-bot-first-setup.html" rel="canonical"/><link href="https://wanyutong.tw/blog-line-bot-first-setup.html" hreflang="zh-Hant" rel="alternate"/><link href="https://wanyutong.tw/zh-cn/blog-line-bot-first-setup.html" hreflang="zh-Hans" rel="alternate"/><link href="https://wanyutong.tw/en/blog-line-bot-first-setup.html" hreflang="en" rel="alternate"/><link href="https://wanyutong.tw/ja/blog-line-bot-first-setup.html" hreflang="ja" rel="alternate"/><link href="https://wanyutong.tw/ko/blog-line-bot-first-setup.html" hreflang="ko" rel="alternate"/><link href="https://wanyutong.tw/id/blog-line-bot-first-setup.html" hreflang="id" rel="alternate"/><link href="https://wanyutong.tw/blog-line-bot-first-setup.html" hreflang="x-default" rel="alternate"/><link crossorigin="anonymous" href="/assets/wanyutong-locales.css" integrity="sha384-HUuDwMUyDXP35Q+Loq1B0PqAPRQn5LUZTPyZ/RF2YTu98mebTus5vHFXS98prarr" rel="stylesheet"/><script crossorigin="anonymous" defer="" integrity="sha384-V4DoDhAHZf/3QkpiLy9FxEY13dMMgM4XAtrcg/jZvJVQxDVRQ1y8j0WpN0m4ZWMT" src="/assets/wanyutong-locale-menu.js"></script></head>
 <body>
@@ -33,7 +35,7 @@
 </div></header>
 <main id="article">
 <header class="article-hero"><div class="hero-inner">
-<div><p class="eyebrow">新手操作指南</p><h1>第一次使用万语通：从加入 LINE Bot 到完成群组测试</h1><p class="hero-lead">这份流程给第一次接触万语通的主管与群组管理者。照顺序做完加入、查看说明、设置语言、加入群组与测试，就能确认 Bot 是否已准备好。</p><div class="meta"><span>内容更新 <time datetime="2026-12-25">2026-12-25</time></span><span>阅读时间：约 8 分钟</span><span>适用：个人聊天与 LINE 群组</span></div>
+<div><p class="eyebrow">新手操作指南</p><h1>第一次使用万语通：从加入 LINE Bot 到完成群组测试</h1><p class="hero-lead">这份流程给第一次接触万语通的主管与群组管理者。照顺序做完加入、查看说明、设置语言、加入群组与测试，就能确认 Bot 是否已准备好。</p><div class="meta"><span>内容更新 <time datetime="2026-12-26">2026-12-26</time></span><span>阅读时间：约 8 分钟</span><span>适用：个人聊天与 LINE 群组</span></div>
 <a class="complete-guide-entry complete-guide-entry--article" href="/zh-cn/start.html">
 <span aria-hidden="true" class="complete-guide-thumb"><img alt="" height="720" src="/assets/wanyutong-complete-guide-20261122-poster.jpg" width="1280"/></span>
 <span>
@@ -43,12 +45,14 @@
 <span aria-hidden="true" class="complete-guide-entry-arrow">→</span>
 </a>
 </div>
-<figure class="hero-figure"><img alt="把万语通 Bot 加入工作群组的信息图，含示意聊天与新手教学指令" height="720" src="/assets/guides/line-bot-add.jpg?v=content-sync-20261110" width="1280"/><figcaption>2026-11-10 更新的流程信息图，图中聊天为示意画面，不是 LINE 实机截图或视频截取，也不作为功能测试证据。先加好友，再依下列步骤加入群组。</figcaption></figure>
+<figure class="hero-figure wyt-plate"><img alt="手机上确认 15:00 在东门碰面" decoding="async" height="540" src="/assets/guide-art/line-bot-first-setup.svg" width="960"/><figcaption><span>教学插图</span> · <span>手机上确认 15:00 在东门碰面</span></figcaption></figure>
 </div></header>
 <div aria-label="广告" class="wyt-ad-slot wyt-ad-article" data-wyt-ad="articleInline" hidden=""></div>
 <div class="article-layout">
 <nav aria-label="文章目录" class="toc"><strong>本文目录</strong><a href="#prepare">开始前准备</a><a href="#steps">五个操作步骤</a><a href="#test">测试句怎么选</a><a href="#practice-check">实操练习</a><a href="#check">完成检查</a><a href="#method">核对方法</a><a href="#faq">常见问题</a></nav>
 <article class="guide-body">
+<div class="wyt-aid" id="field-notes"><strong class="wyt-title">现场速查</strong><p class="wyt-key">先在练习群试一句。让对方用自己的语言回复，双方都能看懂时间和门名才算测完。</p><div class="wyt-label">示例消息，请按实际情况修改</div><div class="wyt-sample"><p class="wyt-text" dir="auto">15:00 在东门见。请用你常用的语言回复几点、在哪个门口见。</p><button aria-live="polite" class="wyt-copy" hidden="" type="button"><span>复制这段</span><span hidden="">已复制</span><span hidden="">已选中，请手动复制</span></button></div><fieldset><legend>试着核对三件事</legend><div class="wyt-ticks"><label><input autocomplete="off" type="checkbox"/><span>练习群</span></label><label><input autocomplete="off" type="checkbox"/><span>15:00</span></label><label><input autocomplete="off" type="checkbox"/><span>东门</span></label></div></fieldset></div>
+
 <p>第一次设置最常见的问题，不是功能故障，而是少做了某一步：只有加入好友却没有查看说明、设置语言后没有测试，或把 Bot 放进群组后直接用重要消息试验。比较稳定的做法，是先用不涉及姓名、金额与工安的简短句子完成测试。</p>
 <section id="prepare"><h2>开始前先准备三件事</h2>
 <ul><li>确认加入的是万语通官方 LINE 账号，LINE ID 为 <code>@wanyutongtw</code>。</li><li>先决定群组主要需要哪些语言，例如繁体中文、印尼文、越南文或菲律宾语。</li><li>准备两句测试文字：一句日常通知、一句简单回复。正式工安、医疗或付款内容留到测试通过后再使用。</li></ul>
@@ -83,6 +87,7 @@
 </section>
 <section><h2>延伸阅读</h2><div class="related-links"><a href="/zh-cn/blog-language-settings.html">语言设置与 36 种支持语言</a><a href="/zh-cn/blog-group-translation-checklist.html">多国籍 LINE 群组上线前检查</a><a href="/zh-cn/blog-translation-quality-checklist.html">时间、数量与否定句的翻译核对</a><a href="/zh-cn/blog.html">回到万语通知识库</a></div></section>
 <div class="article-cta"><h2>先用免费版完成第一轮测试</h2><p>原文与所有指定目标都属中英日韩时不计每日额度（繁体中文、简体中文同属中文家族，但设置与显示仍分开）；检测原文或任一指定目标超出四语时，每则原始消息计 1 则，每日 50 则。个人按使用者计算，群组由全群组共用。群组一般聊天的纯网址、符号、emoji 等非语言内容不自动翻译、不扣这项额度；含网址的正常文字仍可翻译。图片／语音另依明确启用的付费功能处理，不代表所有图片或语音操作免费。需要语音、图片 OCR、摘要、报表与记录功能时，再依需求升级。</p><a href="/zh-cn/join.html">加入万语通 LINE</a></div>
+<details class="wyt-film" data-wyt-film="2"><summary><img alt="" height="82" loading="lazy" src="/assets/field-clips/cover2.jpg" width="65"/><span class="wyt-film-name"><small><span>教学短片</span> · <time>00:33</time></small><span>第一次设置双向翻译</span></span><span class="wyt-act"><span class="wyt-open">打开短片</span><span class="wyt-close">收起短片</span></span></summary><div class="wyt-film-body"><video aria-label="第一次设置双向翻译" controls="" height="1440" playsinline="" poster="/assets/field-clips/cover2.jpg" preload="none" src="/assets/field-clips/film2.mp4" width="900"><track kind="subtitles" label="繁體中文" src="/assets/field-clips/film2.zh-Hant.vtt" srclang="zh-Hant"/><track default="" kind="subtitles" label="简体中文" src="/assets/field-clips/film2.zh-Hans.vtt" srclang="zh-Hans"/><track kind="subtitles" label="English" src="/assets/field-clips/film2.en.vtt" srclang="en"/><track kind="subtitles" label="日本語" src="/assets/field-clips/film2.ja.vtt" srclang="ja"/><track kind="subtitles" label="한국어" src="/assets/field-clips/film2.ko.vtt" srclang="ko"/><track kind="subtitles" label="Bahasa Indonesia" src="/assets/field-clips/film2.id.vtt" srclang="id"/></video><div><p>台湾普通话旁白与繁中画面，可从播放器选择六语字幕。片中含情境示意，操作画面依标注区分电脑版实录和示意。</p><a href="/assets/field-clips/guide1.png" rel="noopener noreferrer" target="_blank">延伸图解（繁体中文）</a></div></div></details>
 </article>
 </div>
 </main>

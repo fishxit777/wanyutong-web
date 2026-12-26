@@ -4,6 +4,10 @@
 <meta charset="utf-8"/>
   <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin">
+<link crossorigin="anonymous" href="/assets/wyt-field.css" integrity="sha384-JCabGh07Jr3mCHrs85lq74gp/qDT0DA5cUDim8P6y1/HUuzXe69uzC1UzB7ukL7O" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-i1Qnw4HDjDXmuz2CrSXPed57q4y8HAGAlIIX8vJfN5X+ahnCHJZj5M3D1W2vI9lv" src="/assets/wyt-field.js"></script>
+<link crossorigin="anonymous" href="/assets/wyt-workflow.css" integrity="sha384-tMoYSdy+OCseR8S5365dunsNfnm0dcoZDMObFJ2e6GV1go6SpAWRu3HWL3lBKMhG" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" integrity="sha384-MtNK8bQDWHkPhiMq8u0TBe+kDH3YqZ3LW50+iVapc3YJNa9paTdOLSrnj8OcEV7i" src="/assets/wyt-workflow.js"></script>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="/assets/icons/wanyutong-icon-192.png" rel="icon" type="image/png"/>
 <!-- SEO Meta -->
@@ -1871,7 +1875,7 @@ footer a:hover { color:var(--text); }
 <link href="/assets/icons/wanyutong-icon-180.png" rel="apple-touch-icon"/>
 <script defer="" src="/assets/wanyutong-app.js?v=20261220-official-line-id"></script>
 <link href="/assets/wanyutong-readable.css" rel="stylesheet"/>
-<script defer="" src="/assets/wanyutong-analytics.js?v=20261220-official-line-id"></script>
+<script defer="" src="/assets/wanyutong-analytics.js?v=20261226-guides"></script>
 <style id="wyt-language-layout-fix">nav{justify-content:flex-start!important;gap:clamp(.55rem,1vw,1.25rem)!important;padding:0 clamp(1rem,3vw,3rem)!important}
 .nav-brand,.brand{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;white-space:nowrap!important;letter-spacing:.02em!important;gap:.5rem!important;text-decoration:none!important}
 .brand-logo{width:42px!important;height:42px!important;border-radius:50%!important;object-fit:cover!important;flex:0 0 42px!important;border:2px solid rgba(255,255,255,.14)!important;box-shadow:0 0 0 1px rgba(255,115,30,.35),0 0 22px rgba(255,115,30,.22),0 0 28px rgba(6,199,85,.14)!important}
@@ -1931,10 +1935,10 @@ footer a:hover { color:var(--text); }
 <p class="lead" id="industry-lead">WanyuTong は、すでに LINE で業務連絡をしている台湾の雇用主向けに、普段のグループへ AI 翻訳、要約、レポート、検索を追加します。</p>
 </div>
 <div class="industry-grid">
-<div class="industry-card"><strong id="industry-1-title">工場と製造</strong><span id="industry-1-desc">労働安全の連絡、機械の異常、残業、品質基準、納期の確認では、メッセージを読んでも正しく理解できていないことが問題になります。</span></div>
-<div class="industry-card"><strong id="industry-2-title">建設・工事チーム</strong><span id="industry-2-desc">集合時刻、安全上の注意、資材の規格、急な変更は、2言語で伝え、後で確認できる記録を残す必要があります。</span></div>
-<div class="industry-card"><strong id="industry-3-title">介護と家族のケア</strong><span id="industry-3-desc">服薬、再診、生活リズム、急な出来事を明確に伝え、家族と外国人介護スタッフの行き違いを減らします。</span></div>
-<div class="industry-card"><strong id="industry-4-title">飲食店、農場、交代勤務</strong><span id="industry-4-desc">シフト、衛生、入荷、農作業、日々の指示など、繰り返し行う細かな連絡はグループ内で手順を決めて管理すると便利です。</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/ja/blog-factory-line-translation.html"><strong id="industry-1-title">工場と製造</strong></a><span id="industry-1-desc">労働安全の連絡、機械の異常、残業、品質基準、納期の確認では、メッセージを読んでも正しく理解できていないことが問題になります。</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/ja/blog-construction-line-translation.html"><strong id="industry-2-title">建設・工事チーム</strong></a><span id="industry-2-desc">集合時刻、安全上の注意、資材の規格、急な変更は、2言語で伝え、後で確認できる記録を残す必要があります。</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/ja/blog-caregiver-line-translation.html"><strong id="industry-3-title">介護と家族のケア</strong></a><span id="industry-3-desc">服薬、再診、生活リズム、急な出来事を明確に伝え、家族と外国人介護スタッフの行き違いを減らします。</span></div>
+<div class="industry-card"><a class="wf-guide-heading" href="/ja/blog-restaurant-foreign-worker-translation.html"><strong id="industry-4-title">飲食店、農場、交代勤務</strong></a><span id="industry-4-desc">シフト、衛生、入荷、農作業、日々の指示など、繰り返し行う細かな連絡はグループ内で手順を決めて管理すると便利です。</span></div>
 <div class="search-term-box">
 <div class="search-term-title" id="search-title">一般的な検索ワードと関連ガイド</div>
 <div class="search-term-cloud">
@@ -1951,6 +1955,7 @@ footer a:hover { color:var(--text); }
 </div>
 </div>
 </section>
+<div data-wyt-step="guide" hidden="" id="wyt-steps"></div>
 <section id="guides">
 <div style="max-width:1100px;margin:0 auto;">
 <div class="eyebrow" id="guide-eyebrow">// 雇用主向けガイド</div>
@@ -2000,6 +2005,7 @@ footer a:hover { color:var(--text); }
 </div>
 </div>
 </section>
+<details class="wyt-film" data-wyt-film="1"><summary><img alt="" height="82" loading="lazy" src="/assets/field-clips/cover1.jpg" width="65"/><span class="wyt-film-name"><small><span>ショートガイド</span> · <time>00:32</time></small><span>集合場所の変更を全員で確認するには？</span></span><span class="wyt-act"><span class="wyt-open">動画を開く</span><span class="wyt-close">動画を閉じる</span></span></summary><div class="wyt-film-body"><video aria-label="集合場所の変更を全員で確認するには？" controls="" height="1440" playsinline="" poster="/assets/field-clips/cover1.jpg" preload="none" src="/assets/field-clips/film1.mp4" width="900"><track kind="subtitles" label="繁體中文" src="/assets/field-clips/film1.zh-Hant.vtt" srclang="zh-Hant"/><track kind="subtitles" label="简体中文" src="/assets/field-clips/film1.zh-Hans.vtt" srclang="zh-Hans"/><track kind="subtitles" label="English" src="/assets/field-clips/film1.en.vtt" srclang="en"/><track default="" kind="subtitles" label="日本語" src="/assets/field-clips/film1.ja.vtt" srclang="ja"/><track kind="subtitles" label="한국어" src="/assets/field-clips/film1.ko.vtt" srclang="ko"/><track kind="subtitles" label="Bahasa Indonesia" src="/assets/field-clips/film1.id.vtt" srclang="id"/></video><div><p>台湾華語の音声と繁体字の映像です。字幕は6言語から選べます。イメージ映像とPC版の実際の操作は画面上の表示で区別しています。</p><a href="/assets/field-clips/guide2.png" rel="noopener noreferrer" target="_blank">図解を見る（繁体字中国語）</a></div></div></details>
 <footer>
 <div>© 2026 WanyuTong ・ <a class="support-form-link" href="https://forms.gle/rKatiHrCmh5wpCov8" rel="noopener" target="_blank">お問い合わせフォーム（Google フォーム）</a> · Email：wanyutong29@gmail.com</div>
 <div class="footer-links">

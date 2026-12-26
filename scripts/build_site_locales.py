@@ -305,7 +305,8 @@ def version_shared_script(value: str) -> str:
     path = parsed.path.removeprefix('./').lstrip('/')
     if parsed.scheme or parsed.netloc or path not in SHARED_SCRIPTS:
         return value
-    return urlunsplit(parsed._replace(query=f'v={SHARED_SCRIPT_REVISION}'))
+    revision = '20261226-guides' if path == 'assets/wanyutong-analytics.js' else SHARED_SCRIPT_REVISION
+    return urlunsplit(parsed._replace(query=f'v={revision}'))
 
 
 def rewrite_links(soup: BeautifulSoup, locale: str, pages: set[str]) -> None:
@@ -591,6 +592,10 @@ def render_page(source: Path, filename: str, locale: str, pages: set[str],
     if replace_title:
         title.string = titles[locale]
     rewrite_links(soup, locale, pages)
+    for track in soup.select('details.wyt-film video track[kind="subtitles"]'):
+        track.attrs.pop('default', None)
+        if locale != 'zh' and track.get('srclang') == LOCALES[locale][0]:
+            track['default'] = ''
     for track in soup.select('#complete-guide video[data-guide-captions] track[kind="subtitles"]'):
         track.attrs.pop('default', None)
         if track.get('srclang') == LOCALES[locale][0]:

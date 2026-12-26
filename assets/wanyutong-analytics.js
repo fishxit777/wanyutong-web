@@ -8,10 +8,13 @@
 
   var ENDPOINT = 'https://one1stars-line-bot.onrender.com/track/event';
   var PAGES = [
-    'index', 'about', 'blog', 'blog-foreign-worker-communication',
+    'index', 'about', 'blog', 'blog-caregiver-line-translation',
+    'blog-construction-line-translation', 'blog-factory-line-translation',
+    'blog-foreign-worker-communication', 'blog-foreign-worker-safety-law',
     'blog-free-paid-plans', 'blog-group-translation-checklist',
     'blog-image-ocr-translation', 'blog-language-settings',
     'blog-line-bot-first-setup', 'blog-line-group-translation',
+    'blog-restaurant-foreign-worker-translation',
     'blog-translation-quality-checklist', 'card', 'compare', 'contact',
     'editorial', 'engine', 'faq', 'features', 'industries', 'join',
     'pricing', 'privacy', 'start', 'terms'

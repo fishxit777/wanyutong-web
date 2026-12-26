@@ -1,0 +1,25 @@
+/* Only the video entry in the home hero. */
+#hero .complete-guide-entry--home.video-entry{
+  display:grid;grid-template-columns:clamp(100px,10.5vw,151px) minmax(0,1fr) auto;
+  gap:1rem;max-width:100%;width:min(100%,30rem);align-items:center;text-align:left;
+  padding:8px 16px 8px 8px;border-radius:15px;background:linear-gradient(108deg,#192837,#132333);
+  border:1px solid #b78d57;box-shadow:0 8px 24px #050a111f;line-height:1.35;
+}
+#hero .video-entry:hover{border-color:#ffbf64;box-shadow:0 0 0 2px #ffc56d38}
+#hero .video-entry:focus-visible{outline-color:#ffbf64}
+#hero .video-entry .complete-guide-thumb{aspect-ratio:1.75;position:relative;isolation:isolate;display:block}
+#hero .video-entry .complete-guide-thumb img{display:block;position:absolute;inset:0 auto auto 0;width:190%;max-width:none;height:auto}
+#hero .video-entry .complete-guide-thumb::after{background:linear-gradient(90deg,#1019249c,transparent 64%)}
+#hero .video-entry .complete-guide-thumb svg{display:block;position:absolute;z-index:1;top:50%;left:12%;transform:translateY(-50%);width:30%;height:auto;filter:drop-shadow(0 2px 8px #0b1116a0)}
+#hero .video-entry .complete-guide-entry-title{display:block;font-size:1.18rem;font-weight:800;color:#fff;line-height:1.25;letter-spacing:.01em}
+#hero .video-entry .complete-guide-entry-meta{color:#e4c69e;font-size:.88rem;margin-top:6px;line-height:1.3}
+#hero .video-entry .complete-guide-entry-arrow{color:#ffbf64;font-size:1.35rem}
+@media(max-width:600px){
+ #hero .complete-guide-entry--home.video-entry{grid-template-columns:30% minmax(0,1fr) auto;gap:10px;padding:7px 12px 7px 7px}
+ #hero .video-entry .complete-guide-entry-title{font-size:1.03rem}
+ #hero .video-entry .complete-guide-entry-meta{font-size:.78rem}
+ #hero .video-entry .complete-guide-entry-arrow{display:block;font-size:1.12rem}
+}
+html.light #hero .complete-guide-entry--home.video-entry{background:#fff7eb;border-color:#b27725}
+html.light #hero .video-entry .complete-guide-entry-title{color:#142434}
+html.light #hero .video-entry .complete-guide-entry-meta,html.light #hero .video-entry .complete-guide-entry-arrow{color:#74490f}

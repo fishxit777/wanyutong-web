@@ -11,3 +11,6 @@ assets/wyt-field.js text eol=lf
 assets/wyt-field.css text eol=lf
 assets/field-clips/*.vtt text eol=lf
 assets/guide-art/*.svg text eol=lf
+assets/video-*.css text eol=lf
+assets/video-center.js text eol=lf
+assets/lesson-captions/*.vtt text eol=lf

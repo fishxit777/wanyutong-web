@@ -69,14 +69,24 @@ const scenarioGuides = [
   'blog-restaurant-foreign-worker-translation'
 ];
 
-test('all 29 public pages load exactly one tracker in each language', async () => {
+test('29 measured pages retain one tracker and the video catalogue remains untracked per locale', async () => {
   for (const prefix of ['', 'zh-cn/', 'en/', 'ja/', 'ko/', 'id/']) {
     let tracked = 0;
+    let catalogue = 0;
     for (const name of readdirSync(new URL(prefix || './', root)).filter(name => name.endsWith('.html'))) {
       const path = prefix + name;
       const html = readFileSync(new URL(path, root), 'utf8');
       const indexable = /<head\b/i.test(html) && !/<meta\b(?=[^>]*name=["']robots["'])(?=[^>]*content=["'][^"']*noindex)/i.test(html);
       const scripts = html.match(/<script\b[^>]*src="[^"]*wanyutong-analytics\.js[^"]*"[^>]*>/g) || [];
+      if (name === 'videos.html') {
+        assert.equal(indexable, true, path);
+        assert.equal(scripts.length, 0, path);
+        assert.ok(!html.includes('/track/'), path);
+        const h = harness({ url: 'https://wanyutong.tw/' + path });
+        assert.equal(h.beacons.length + h.fetches.length, 0, path);
+        catalogue++;
+        continue;
+      }
       assert.equal(scripts.length, indexable ? 1 : 0, path);
       assert.ok(!html.includes('/track/pixel'), path);
       if (!indexable) continue;
@@ -90,6 +100,7 @@ test('all 29 public pages load exactly one tracker in each language', async () =
       assert.match(payload.event_id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
     }
     assert.equal(tracked, 29, prefix);
+    assert.equal(catalogue, 1, prefix);
   }
 });
 

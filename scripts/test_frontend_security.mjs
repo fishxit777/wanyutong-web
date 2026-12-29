@@ -270,8 +270,8 @@ test('six-language pages apply the document restrictions before external resourc
       count += 1;
     }
   }
-  // The original 183 documents and one video centre per locale.
-  assert.equal(count, 183 + 6);
+  // The original 183 documents, one video centre per locale and a shared error page.
+  assert.equal(count, 183 + 6 + 1);
 });
 
 test('FAQ assistant accepts only the reviewed production destination or same-loopback preview', () => {

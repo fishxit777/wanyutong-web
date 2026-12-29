@@ -41,7 +41,7 @@ REFERRER_META = re.compile(r'''<meta\b(?=[^>]*\bname\s*=\s*["']referrer["'])[^>]
 HEAD_START = re.compile(r'<head\b[^>]*>', re.I)
 CHARSET_META = re.compile(r'<meta\b(?=[^>]*\bcharset\s*=)[^>]*>', re.I)
 # This campaign uses the approved Traditional Chinese copy.
-UNLOCALIZED = {'google3ba367f41a0000ba.html', 'blog-image-ocr-checklist.html', 'feature-vote.html', 'vote-on-demand.html'}
+UNLOCALIZED = {'404.html', 'google3ba367f41a0000ba.html', 'blog-image-ocr-checklist.html', 'feature-vote.html', 'vote-on-demand.html'}
 HIDDEN_ELEMENTS = {'script', 'style', 'template', 'svg', 'math'}
 LANGUAGE_CONTROL_CLASSES = {'wyt-language', 'lang-toggle', 'language-switch', 'article-lang-switch'}
 TEXT_ATTRIBUTES = {'alt', 'aria-label', 'aria-description', 'placeholder', 'title', 'data-label'}
@@ -368,7 +368,10 @@ def add_language_control(soup: BeautifulSoup, filename: str, locale: str) -> Non
 
 def add_locale_metadata(soup: BeautifulSoup, filename: str, locale: str, assets: dict[str, str]) -> None:
     for tag in soup.select('link[rel~=canonical], link[rel~=alternate][hreflang]'):
-        tag.decompose()
+        # A link is void in HTML. Some html.parser versions attach later
+        # scripts/styles as children when the link has a trailing slash.
+        # Remove only the metadata tag, never those adjacent resources.
+        tag.unwrap()
     canonical = ORIGIN + public_path(filename, locale)
     soup.head.append(soup.new_tag('link', rel='canonical', href=canonical))
     for option, (code, *_) in LOCALES.items():

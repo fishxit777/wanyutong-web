@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 UPDATE = "2026-11-10"
-GUIDE_REVISION = "2026-12-26"
+GUIDE_REVISION = "2026-12-30"
 MERGED = "blog-image-ocr-checklist.html"
 DESTINATION = "blog-image-ocr-translation.html"
 GUIDES = (
@@ -104,7 +104,7 @@ class ContentRefreshTests(unittest.TestCase):
                 blocks = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', source, re.S)
                 articles = [json.loads(block) for block in blocks if json.loads(block).get("@type") == "Article"]
                 self.assertEqual(1, len(articles))
-                expected_update = GUIDE_REVISION if name in GUIDES else UPDATE
+                expected_update = GUIDE_REVISION
                 self.assertEqual(expected_update, articles[0]["dateModified"])
 
     def test_practice_in_all_guide_translations(self):
@@ -143,10 +143,10 @@ class ContentRefreshTests(unittest.TestCase):
     def test_sitemap_and_pwa_exclude_redirect_but_keep_main_guide(self):
         sitemap = ET.fromstring(self.read("sitemap.xml"))
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-        urls = {node.find("s:loc", ns).text: node.find("s:lastmod", ns).text for node in sitemap}
+        urls = {node.find("s:loc", ns).text: node.findtext("s:lastmod", "", ns) for node in sitemap}
         self.assertNotIn("https://wanyutong.tw/" + MERGED, urls)
         for name in GUIDES + ("editorial.html", "terms.html"):
-            expected_update = GUIDE_REVISION if name in GUIDES else UPDATE
+            expected_update = GUIDE_REVISION
             self.assertEqual(expected_update, urls["https://wanyutong.tw/" + name], name)
             if name in GUIDES:
                 blocks = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', self.read(name), re.S)
@@ -155,7 +155,7 @@ class ContentRefreshTests(unittest.TestCase):
         for name in SCENARIO_GUIDES + ("blog.html", "join.html"):
             self.assertEqual("2026-11-19" if name == "join.html" else GUIDE_REVISION, urls["https://wanyutong.tw/" + name], name)
         for name in ("pricing.html", "faq.html"):
-            self.assertEqual("2026-11-18", urls["https://wanyutong.tw/" + name], name)
+            self.assertEqual(GUIDE_REVISION if name == "pricing.html" else "2026-11-18", urls["https://wanyutong.tw/" + name], name)
         worker = self.read("sw.js")
         self.assertIn("20261220-official-line-id", worker)
         self.assertNotIn("'./" + MERGED + "'", worker)

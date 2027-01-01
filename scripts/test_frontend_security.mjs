@@ -237,7 +237,7 @@ test('legacy pixels are removed and tracked pages bound request referrers to ori
     if (!html.includes('wanyutong-analytics.js')) continue;
     pages += 1;
     assert.match(html, /<meta name="referrer" content="strict-origin">/, name);
-    const revision = '20261226-media-v3';
+    const revision = name === 'videos.html' ? '20270102-factory' : '20261226-media-v3';
     assert.equal(html.split('src="assets/wanyutong-analytics.js?v=' + revision + '"').length, 2, name);
   }
   assert.equal(pages, 30);

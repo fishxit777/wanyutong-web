@@ -305,6 +305,8 @@ def version_shared_script(value: str) -> str:
     path = parsed.path.removeprefix('./').lstrip('/')
     if parsed.scheme or parsed.netloc or path not in SHARED_SCRIPTS:
         return value
+    if path == 'assets/wanyutong-analytics.js' and parsed.query == 'v=20270102-factory':
+        return value
     revision = '20261226-media-v3' if path == 'assets/wanyutong-analytics.js' else SHARED_SCRIPT_REVISION
     return urlunsplit(parsed._replace(query=f'v={revision}'))
 

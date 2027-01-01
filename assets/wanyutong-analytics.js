@@ -127,9 +127,19 @@
     if (page !== 'index' && page !== 'videos') return;
     var path = localPath(anchor.getAttribute('href'));
     if (page === 'index' && path === folder + '/videos.html' &&
-        anchor.classList && anchor.classList.contains('video-entry')) send('video_entry');
+        anchor.classList && (anchor.classList.contains('video-entry') || anchor.classList.contains('video-more'))) send('video_entry');
     if (page === 'videos' && path === folder + '/pricing.html') send('pricing_click');
-    if (page === 'videos' && path === folder + '/join.html') send('join_click');
+    if (page === 'videos' && path === folder + '/join.html') {
+      // Only the local viewer CTA can contribute a clip. Never use URL fragments,
+      // search strings, DOM text or anything from a LINE destination as a code.
+      var clip = '';
+      if (anchor.classList && anchor.classList.contains('viewer-join')) {
+        var player = document.querySelector('#viewer[open] .stage video');
+        var id = player ? lessonFor(player) : '';
+        if (/^f0[1-6]$/.test(id)) clip = id;
+      }
+      send('join_click', clip);
+    }
   }
 
   function localPath(value) {
@@ -145,6 +155,13 @@
   // Match fixed assets only. No timestamps, media URLs, captions or errors
   // are transmitted. Reopening the viewer creates a fresh video element.
   var lessons = {
+    'factory/f01.mp4': 'f01',
+    'factory/f02.mp4': 'f02',
+    'factory/f03.mp4': 'f03',
+    'factory/f04.mp4': 'f04',
+    'factory/f05.mp4': 'f05',
+    'factory/f06.mp4': 'f06',
+
     'field-clips/film1.mp4': 'film1',
     'field-clips/film2.mp4': 'film2',
     'field-clips/film3.mp4': 'film3',
@@ -165,6 +182,7 @@
     var prefix = project + '/assets/';
     if (path.indexOf(prefix) !== 0) return '';
     var key = path.slice(prefix.length);
+    if (page !== 'videos' && key.indexOf('factory/') === 0) return '';
     return Object.prototype.hasOwnProperty.call(lessons, key) ? lessons[key] : '';
   }
 

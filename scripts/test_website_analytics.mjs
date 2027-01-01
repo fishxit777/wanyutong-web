@@ -15,6 +15,7 @@ function harness(options = {}) {
   let admin = options.admin ? '1' : null;
   const document = {
     readyState: options.readyState || 'complete', referrer: options.referrer || '',
+    querySelector(query) { return query === '#viewer[open] .stage video' ? options.viewer : null; },
     querySelectorAll() { return options.noindex ? [{ getAttribute() { return 'NOINDEX, follow'; } }] : []; },
     addEventListener(name, callback, settings) {
       const entries = listeners.get(name) || [];
@@ -87,7 +88,7 @@ test('all 30 public pages load exactly one first-party tracker per locale', asyn
       assert.equal(scripts.length, indexable ? 1 : 0, path);
       assert.ok(!html.includes('/track/pixel'), path);
       if (!indexable) continue;
-      const revision = '20261226-media-v3';
+      const revision = name === 'videos.html' ? '20270102-factory' : '20261226-media-v3';
       assert.ok(scripts[0].includes('assets/wanyutong-analytics.js?v=' + revision + '"'), path);
       tracked++;
       const h = harness({ url: 'https://wanyutong.tw/' + path });
@@ -274,6 +275,8 @@ test('video hub counts only one page view, excludes private details and ignores 
 
 const folders = ['', 'zh-cn/', 'en/', 'ja/', 'ko/', 'id/'];
 const lessons = {
+  f01: 'factory/f01.mp4', f02: 'factory/f02.mp4', f03: 'factory/f03.mp4',
+  f04: 'factory/f04.mp4', f05: 'factory/f05.mp4', f06: 'factory/f06.mp4',
   film1: 'field-clips/film1.mp4', film2: 'field-clips/film2.mp4',
   film3: 'field-clips/film3.mp4', film4: 'field-clips/film4.mp4',
   guide: 'wanyutong-complete-guide-selectable-captions-20261122.mp4',
@@ -318,7 +321,7 @@ test('six localized home entry, plan, join page and direct LINE activations stay
   }
 });
 
-test('all 48 language / movie combinations use a fixed code and one start per player load', async () => {
+test('all 84 language / movie combinations use a fixed code and one start per player load', async () => {
   for (const folder of folders) {
     const h = harness({url:'https://wanyutong.tw/' + folder + 'videos.html', referrer:'https://example.org/'});
     h.run();
@@ -335,7 +338,7 @@ test('all 48 language / movie combinations use a fixed code and one start per pl
     }
     const rows = (await h.payloads()).slice(1);
     assert.deepEqual(rows.map(r => r.lesson), Object.keys(lessons));
-    assert.equal(new Set(rows.map(r => r.event_id)).size, 8);
+    assert.equal(new Set(rows.map(r => r.event_id)).size, 14);
     for (const row of rows) {
       assert.deepEqual(row, {version:3, event_id:row.event_id, page:'videos', locale:localeFor(folder),
         lesson:row.lesson, event_type:'video_start', referrer:''});
@@ -432,4 +435,23 @@ test('completion requires a real start, an end and 99% actual coverage in that p
     signal(h,'ended',v);
     assert.deepEqual(await names(h), [...milestones,'video_end', ...(complete ? ['video_complete'] : [])]);
   }
+});
+
+test('viewer join uses only a fixed campaign asset on the video page, never the URL or the footer', async () => {
+  for (const id of ['f01','f02','f03','f04','f05','f06','guide','film1','unknown']) {
+    const viewer = player(id);
+    const h = harness({url:hub + '?private=ignore#f06', viewer});
+    h.click('join.html', {className:'viewer-join'});
+    h.click('join.html', {className:'video-join'});
+    h.click('join.html', {className:'viewer-join', isTrusted:false});
+    const rows = (await h.payloads()).slice(1);
+    assert.deepEqual(rows.map(r=>[r.event_type, r.lesson, r.referrer]), [
+      ['join_click', /^f0[1-6]$/.test(id) ? id : '', ''], ['join_click', '', '']
+    ]);
+  }
+  const home = harness({url:'https://wanyutong.tw/#f04', viewer:player('f04')});
+  home.click('join.html', {className:'viewer-join'});
+  signal(home, 'playing', player('f04'));
+  home.click('videos.html', {className:'video-more'});
+  assert.deepEqual(await names(home), ['page_view', 'video_entry']);
 });

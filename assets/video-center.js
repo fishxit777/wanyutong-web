@@ -9,6 +9,9 @@
   const labels = [...document.querySelectorAll('.wyt-language-options a[lang]')];
   const select = dialog.querySelector('select');
   const stage = dialog.querySelector('.stage');
+  const join = dialog.querySelector('.viewer-join');
+  const campaign = new Map(lessons.filter(a => a.dataset.type === 'factory')
+    .map(a => [a.dataset.lesson, a]));
   let playing;
 
   function bindGroup(group, activate) {
@@ -35,7 +38,7 @@
     if (!playing) return;
     const el = playing.querySelector('track');
     if (!el) return;
-    const original = el.srclang === 'zh-Hant' && playing.dataset.lesson !== 'guide';
+    const original = el.srclang === 'zh-Hant' && playing.dataset.lesson !== 'guide' && !campaign.has(playing.dataset.lesson);
     const full = document.fullscreenElement === playing || playing.webkitDisplayingFullscreen;
     const mode = !original && full ? 'showing' : 'hidden';
     if (el.track.mode !== mode) el.track.mode = mode;
@@ -56,7 +59,7 @@
     el.kind = 'subtitles';
     el.label = select.selectedOptions[0].textContent;
     el.srclang = strip.lang = code;
-    if (dialog.classList.contains('portrait')) el.src = file + '.' + code + '.vtt';
+    if (campaign.has(id) || dialog.classList.contains('portrait')) el.src = file + '.' + code + '.vtt';
     else if (id === 'guide') el.src = '/assets/guide-captions/' + code + '.vtt';
     else if (code === 'zh-Hant') el.src = file + '.vtt';
     else el.src = '/assets/lesson-captions/' + id + '.' + code + '.vtt';
@@ -79,6 +82,9 @@
   });
   dialog.addEventListener('close', () => {
     if (!playing) return;
+    if (campaign.has(playing.dataset.lesson) && location.hash === '#' + playing.dataset.lesson) {
+      try { history.replaceState(history.state, '', location.pathname + location.search); } catch (_) {}
+    }
     playing.pause();
     playing.removeAttribute('src');
     playing.replaceChildren();
@@ -88,12 +94,19 @@
     document.documentElement.classList.remove('viewing');
   });
 
-  function start(lesson) {
+  function start(lesson, autoplay = true) {
     const id = lesson.dataset.lesson;
-    const portrait = lesson.dataset.type === 'short';
+    const factory = campaign.has(id);
+    const portrait = lesson.dataset.type === 'short' || lesson.classList.contains('upright');
+    join.hidden = !factory;
+    dialog.classList.toggle('factory', factory);
     const video = document.createElement('video');
     const title = lesson.querySelector('h2').textContent;
     video.controls = true;
+    if (factory) {
+      video.poster = lesson.querySelector('img').src;
+      video.preload = 'metadata';
+    }
     video.playsInline = true;
     video.setAttribute('aria-label', title);
     dialog.classList.toggle('portrait', portrait);
@@ -106,15 +119,25 @@
     video.src = lesson.href;
     playing = video;
     stage.replaceChildren(video);
-    off.hidden = off.disabled = id !== 'guide';
-    traditional.textContent = id === 'guide' ? '繁體中文' : '繁體中文（原片）';
+    off.hidden = off.disabled = id !== 'guide' && !factory;
+    traditional.textContent = id === 'guide' || factory ? '繁體中文' : '繁體中文（原片）';
     select.value = lang;
     setCaptions();
     document.documentElement.classList.add('viewing');
     dialog.showModal();
     // Playback is initiated only by the user's click. Native controls stay available.
-    video.play().catch(() => {});
+    if (autoplay) video.play().catch(() => {});
   }
+
+  // Shared links are limited to the six fixed cards. Never let a URL supply
+  // video sources, user identifiers or automatic plays.
+  function followFragment() {
+    const lesson = campaign.get(location.hash.slice(1));
+    if (!lesson || dialog.open) return;
+    start(lesson, false);
+  }
+  window.addEventListener('hashchange', followFragment);
+  followFragment();
 
   document.querySelectorAll('a[data-lesson]').forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
